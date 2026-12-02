@@ -1,0 +1,462 @@
+<title>Oncology Territory Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="css">
+/* VOICE work: a plan an oncology account manager keeps, edits weekly and shows leadership
+   IDEA a pharmacy label / medicine box: flat colour panels, crisp rules, everything labelled
+   PICTURE monthly sales vs goal vs prior year, drawn large beside the top-account pareto
+   COLOUR white, black ink, emerald #00a86b panel, pale pink #ffd6e0 panel, red for overdue
+   TYPE Schibsted Grotesk 800 display + Schibsted Grotesk text
+   LAYOUT laptop: emerald title panel | pink KPI panel, then chart 2fr + top accounts 1fr; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0f0d,#e6f1eb);--mute:light-dark(#56615b,#9db3a7);--line:light-dark(#dbe3de,#1d3a2c);--surf:light-dark(#f3f7f5,#0a2018);--em:light-dark(#00a86b,#1fc486);--emd:light-dark(#007a4e,#7fe6bd);--onem:light-dark(#ffffff,#03140c);--pink:light-dark(#ffd6e0,#3b1d27);--pinkink:light-dark(#3d0f1d,#ffd6e0);--red:light-dark(#d1311b,#ff7a63);--amber:light-dark(#b86e00,#f0b04a);--py:light-dark(#9aa7a0,#5f7a6c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px)}
+h2{font-size:clamp(24px,2.6vw,32px)}
+h3{font-size:18px;letter-spacing:-.01em}
+p{margin:0}
+.lede{color:var(--mute);max-width:68ch;margin-top:6px}
+input,select,textarea,button{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%}
+textarea{resize:vertical;min-height:84px;line-height:1.45}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--em);outline-offset:-1px;border-color:transparent}
+button{cursor:pointer;border-radius:6px;border:1px solid var(--line);background:var(--bg);padding:8px 14px;font-weight:600;min-height:40px}
+button:hover{border-color:var(--ink)}
+button:focus-visible{outline:2px solid var(--em);outline-offset:2px}
+.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pri:hover{background:var(--em);border-color:var(--em);color:var(--onem)}
+.ghost{border-color:transparent;background:transparent}
+.sm{min-height:32px;padding:4px 10px;font-size:14px}
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.label{background:var(--em);color:var(--onem);padding:clamp(24px,3.5vw,44px) max(3vw,16px) clamp(24px,3vw,36px) max(5vw,16px,env(safe-area-inset-left,0px))}
+.label h1{margin-bottom:18px}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.meta label{font-size:13px;font-weight:600;opacity:.85;display:block}
+.meta input{background:transparent;border:0;border-bottom:1.5px solid color-mix(in srgb,var(--onem) 45%,transparent);border-radius:0;padding:4px 0;color:var(--onem);font-weight:600}
+.meta input:focus{outline:0;border-bottom-color:var(--onem)}
+.meta input::placeholder{color:var(--onem);opacity:.55}
+.thru{margin-top:16px;font-size:14px;opacity:.9}
+.kpis{background:var(--pink);color:var(--pinkink);padding:clamp(24px,3.5vw,44px) max(5vw,16px,env(safe-area-inset-right,0px)) clamp(24px,3vw,36px) max(3vw,16px);display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:18px 20px;align-content:center}
+.kpi .v{font-size:clamp(28px,3.2vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.05;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpi .k{font-size:14px;font-weight:600}
+.kpi .d{font-size:14px;margin-top:2px}
+.up{color:var(--emd)}.dn{color:var(--red)}
+.kpis .up{color:light-dark(#00663f,#7fe6bd)}.kpis .dn{color:light-dark(#b0200c,#ff9a87)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+nav .wrap{display:flex;gap:4px 14px;align-items:center;flex-wrap:wrap;padding-block:8px}
+nav .links{display:flex;gap:2px;overflow-x:auto;flex:1 1 auto;scrollbar-width:none}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 10px;border-radius:6px;white-space:nowrap}
+nav a:hover{background:var(--surf)}
+.savebox{display:flex;gap:8px;align-items:center;margin-left:auto}
+.status{font-size:14px;color:var(--mute);white-space:nowrap}
+.status.dirty{color:var(--amber)}
+.banner{background:var(--surf);border-bottom:1px solid var(--line);font-size:15px}
+.banner .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-block:10px}
+.sec-h{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.sec+.sec{border-top:1px solid var(--line)}
+.ov{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:8px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:0}
+.fig{position:relative;min-height:320px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Schibsted Grotesk",system-ui,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.empty{border:1.5px dashed var(--line);border-radius:8px;padding:22px;color:var(--mute);text-align:center;display:grid;place-items:center;min-height:120px}
+.bars{display:grid;gap:9px;margin-top:10px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 10px;align-items:baseline;font-size:15px}
+.bar .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .v{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.bar .g{font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap;min-width:4.2em;text-align:right}
+.bar .t{grid-column:1/-1;height:8px;background:var(--surf);border-radius:2px;overflow:hidden}
+.bar .t b{display:block;height:100%;background:var(--em)}
+.tier{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:4px;font-size:13px;font-weight:800;margin-right:6px;flex:none}
+.tA{background:var(--em);color:var(--onem)}.tB{background:var(--pink);color:var(--pinkink)}.tC{background:var(--surf);color:var(--mute);border:1px solid var(--line)}
+.srcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.src{border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.src.on{border-color:var(--em);box-shadow:inset 4px 0 0 var(--em)}
+.src .f{font-size:13px;color:var(--mute)}
+.src .st{font-size:14px;font-weight:600}
+.src .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.filebtn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:6px;padding:4px 10px;min-height:32px;font-size:14px;font-weight:600;cursor:pointer}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.mapper{margin-top:18px;border:2px solid var(--em);border-radius:10px;padding:18px;background:var(--surf)}
+.mapgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px 14px;margin:12px 0}
+.mapgrid label{font-size:14px;font-weight:600;display:block;margin-bottom:3px}
+.req{color:var(--red)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:13px;font-weight:700;color:var(--mute);padding:8px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+th[data-sort]{cursor:pointer}
+th[data-sort]:hover{color:var(--ink)}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td input,td select{padding:5px 7px;font-size:15px}
+.acct{display:flex;align-items:center}
+.acct small{display:block;color:var(--mute);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:32px;padding:3px 12px;border-radius:99px;font-size:14px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.obj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:10px;align-content:start}
+.row2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fl{font-size:13px;font-weight:600;color:var(--mute);display:block;margin-bottom:3px}
+.swot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.swot .card:nth-child(1){border-top:4px solid var(--em)}.swot .card:nth-child(2){border-top:4px solid var(--emd)}.swot .card:nth-child(3){border-top:4px solid var(--amber)}.swot .card:nth-child(4){border-top:4px solid var(--red)}
+.grid td.c{padding:3px;text-align:center}
+.cell{width:100%;min-width:52px;min-height:36px;padding:2px;font-size:13px;font-weight:700;border-radius:5px}
+.cell.L{background:var(--em);color:var(--onem);border-color:var(--em)}
+.cell.S{background:var(--pink);color:var(--pinkink);border-color:var(--pink)}
+.cell.N{color:var(--line)}
+.grid th.r{white-space:normal;min-width:70px;font-size:12.5px;line-height:1.2;vertical-align:bottom}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.sum{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px}
+.sum b{font-size:22px;font-weight:800;margin-right:4px;font-variant-numeric:tabular-nums}
+tr.over td{background:color-mix(in srgb,var(--red) 7%,transparent)}
+tr.over .due{color:var(--red);font-weight:700}
+tr.done td{opacity:.55}
+select.s-Done{color:var(--emd);font-weight:700}select.s-Blocked{color:var(--red);font-weight:700}select.s-In\ progress{color:var(--amber);font-weight:700}
+select.o-On\ track{color:var(--emd);font-weight:700}select.o-At\ risk{color:var(--amber);font-weight:700}select.o-Off\ track{color:var(--red);font-weight:700}
+.x{color:var(--mute);border:0;background:none;min-height:32px;padding:2px 8px;font-size:18px}
+.x:hover{color:var(--red)}
+.foot{color:var(--mute);font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:15px;z-index:20;max-width:calc(100% - 32px)}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.label,.kpis{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}.ov{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.meta{grid-template-columns:minmax(0,1fr)}.swot{grid-template-columns:minmax(0,1fr)}.row2{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;gap:4px;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:center;gap:8px;border:0;padding:2px 0;text-align:left}.stack td::before{content:attr(data-l);font-size:13px;font-weight:600;color:var(--mute)}.fig{min-height:260px}}
+@media(prefers-reduced-motion:no-preference){.bar .t b{transition:width .4s}}
+</style>
+<div id="root">
+<header class="top">
+  <div class="label">
+    <h1>Oncology territory plan</h1>
+    <div class="meta" id="meta"></div>
+    <p class="thru" id="thru"></p>
+  </div>
+  <div class="kpis" id="kpis"></div>
+</header>
+<nav><div class="wrap band" style="padding-block:6px">
+  <div class="links"><a href="#overview">Overview</a><a href="#data">Data sources</a><a href="#accounts">Accounts</a><a href="#strategy">Strategy</a><a href="#collab">Cross-functional</a><a href="#actions">Action items</a></div>
+  <div class="savebox"><span class="status" id="status">Saved</span><button class="pri sm" data-act="save">Save plan</button></div>
+</div></nav>
+<div class="banner" id="banner" hidden></div>
+
+<section class="sec band" id="overview"><div class="wrap">
+  <div class="sec-h"><div><h2 id="ovh">Performance</h2><p class="lede" id="ovsub"></p></div></div>
+  <div class="ov">
+    <div><h3>Monthly net sales vs goal</h3>
+      <div class="legend"><span><i style="background:var(--em)"></i>Actual</span><span><i style="background:none;border-top:2.5px dashed var(--ink);height:0"></i>Goal</span><span><i style="background:none;border-top:2px solid var(--py);height:0"></i>Prior year</span></div>
+      <div class="fig" id="chart"></div></div>
+    <div><h3>Top accounts, YTD sales</h3><p class="note" style="margin-top:4px">Share of territory and growth vs prior year</p><div class="bars" id="topbars"></div></div>
+  </div>
+</div></section>
+
+<section class="sec band" id="data"><div class="wrap">
+  <div class="sec-h"><div><h2>Data sources</h2><p class="lede">Bring in your primary sales feed (867 / specialty distributor / DDD extract) and any other source as CSV. Columns are matched automatically; every source joins on account ID.</p></div>
+  <button class="sm" data-act="addcustom">+ Add another source</button></div>
+  <div class="srcs" id="srcs"></div>
+  <div id="mapper"></div>
+</div></section>
+
+<section class="sec band" id="accounts"><div class="wrap">
+  <div class="sec-h"><div><h2>Account segmentation</h2><p class="lede">Tiers are set by YTD sales rank (A top 25%, B next 35%, C rest). Override any tier and record the account strategy.</p></div>
+  <div class="chips" id="tierf"></div></div>
+  <div class="scroll"><table class="stack" id="acctt"></table></div>
+</div></section>
+
+<section class="sec band" id="strategy"><div class="wrap">
+  <div class="sec-h"><div><h2>Strategic objectives</h2><p class="lede">Three to five measurable objectives for the plan period, each tied to the partners who help deliver it.</p></div>
+  <button class="sm" data-act="addobj">+ Add objective</button></div>
+  <div class="obj" id="objs"></div>
+  <div class="swot" id="swot"></div>
+</div></section>
+
+<section class="sec band" id="collab"><div class="wrap">
+  <div class="sec-h"><div><h2>Cross-functional collaboration</h2><p class="lede">Who owns what at each priority account. Click a cell to cycle Lead, Support, none.</p></div>
+  <button class="sm" data-act="addpartner">+ Add partner</button></div>
+  <div class="scroll"><table class="grid" id="gridt"></table></div>
+  <p class="note">Medical (MSL) engagement stays non-promotional and is requested through approved medical channels; log shared accounts, not shared messaging.</p>
+  <h3 style="margin:28px 0 8px">Partner roster and cadence</h3>
+  <div class="scroll"><table class="stack" id="partt"></table></div>
+</div></section>
+
+<section class="sec band" id="actions"><div class="wrap">
+  <div class="sec-h"><div><h2>Action items</h2><div class="sum" id="asum" style="margin-top:8px"></div></div>
+  <div class="chips" id="actf"></div></div>
+  <div class="scroll"><table class="stack" id="actt"></table></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="sm pri" data-act="addaction">+ Add action</button><button class="sm" data-act="expactions">Export actions CSV</button></div>
+  <h3 style="margin:30px 0 8px">Business review notes</h3>
+  <textarea id="notes" data-k="notes" rows="4" placeholder="Leadership review takeaways, asks, and follow-ups"></textarea>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;align-items:center" class="foot">
+    <button class="sm" data-act="expacct">Export account summary CSV</button>
+    <button class="sm" data-act="expjson">Download plan backup (.json)</button>
+    <label class="filebtn" style="background:var(--bg);color:var(--ink);border-color:var(--line)">Restore from backup<input type="file" accept=".json,application/json" id="restore"></label>
+    <button class="sm ghost" data-act="blank" id="blankbtn">Start a blank plan</button>
+  </div>
+</div></section>
+</div>
+<script type="application/json" id="plan-state">{}</script>
+<script id="app">{
+const ROOT_HTML=document.getElementById('root').innerHTML;
+const CSS=document.getElementById('css').textContent;
+const APP=document.getElementById('app').textContent;
+const DKEY='onc-territory-plan-draft';
+const ROLES=['Medical Science Liaison','Key Account Director (IDN)','Field Reimbursement Manager','Payer / Market Access','Clinical Nurse Educator','Patient Hub / Case Manager','Specialty Pharmacy / Trade','Diagnostics / Biomarker Liaison','Brand Marketing','Regional Sales Director'];
+const SHORT={'Medical Science Liaison':'MSL','Key Account Director (IDN)':'KAD','Field Reimbursement Manager':'FRM','Payer / Market Access':'Access','Clinical Nurse Educator':'CNE','Patient Hub / Case Manager':'Hub','Specialty Pharmacy / Trade':'SP/Trade','Diagnostics / Biomarker Liaison':'Dx','Brand Marketing':'Mktg','Regional Sales Director':'RSD'};
+const SRC={
+ sales:{name:'Primary sales',desc:'867 / specialty distributor / DDD extract, one row per account per month.',fields:[['account_id',1,['accountid','id','hcoid','customerid','shipto','shiptoid','dea','hin','accountnumber']],['account_name',0,['accountname','account','name','hco','customer','customername','shiptoname']],['account_type',0,['accounttype','type','segment','classoftrade','cot','setting']],['month',1,['month','period','yearmonth','date','salesmonth','invoicemonth']],['sales',1,['sales','netsales','dollars','grosssales','revenue','amount','salesdollars','wac']],['units',0,['units','qty','quantity','vials','eaches']],['goal',0,['goal','quota','target','forecast']]]},
+ patients:{name:'Patient / claims',desc:'Claims or SP-dispense data (e.g. LAAD, Komodo, hub): new and active patients by month.',fields:[['account_id',1,['accountid','id','hcoid','customerid','npi']],['month',1,['month','period','yearmonth','date']],['new_patients',1,['newpatients','nbrx','newstarts','starts','npts','newpts']],['active_patients',0,['activepatients','patients','totalpatients','trx','onTherapy','ontherapy']]]},
+ activity:{name:'CRM activity',desc:'Veeva / Salesforce call export: one row per interaction.',fields:[['account_id',1,['accountid','id','hcoid','customerid']],['date',1,['date','calldate','activitydate','datetime']],['activity',0,['activity','calltype','type','channel']],['role',0,['role','function','team','owner','userrole']]]},
+ access:{name:'Access / formulary',desc:'MMIT / payer mix: share of lives covered and PA requirements by account.',fields:[['account_id',1,['accountid','id','hcoid','customerid']],['covered_pct',1,['coveredpct','covered','coverage','pctcovered','accesspct','livescovered']],['top_payer',0,['toppayer','payer','plan','primarypayer']],['pa_required',0,['parequired','pa','priorauth','priorauthorization']]]}
+};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const num=v=>{const n=parseFloat(String(v??'').replace(/[$,%\s]/g,''));return isFinite(n)?n:0};
+const fm=v=>{const a=Math.abs(v);return (v<0?'-':'')+'$'+(a>=1e6?(a/1e6).toFixed(a>=1e7?1:2)+'M':a>=1e3?Math.round(a/1e3)+'K':Math.round(a))};
+const pct=(v,d=0)=>v==null||!isFinite(v)?'–':(v*100).toFixed(d)+'%';
+const sgn=(v)=>v==null||!isFinite(v)?'–':(v>=0?'+':'')+(v*100).toFixed(1)+'%';
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const uid=()=>Math.random().toString(36).slice(2,9);
+function toMonth(s){s=String(s||'').trim();let m;
+ if(m=s.match(/^(\d{4})[-\/.](\d{1,2})/))return m[1]+'-'+m[2].padStart(2,'0');
+ if(m=s.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})/))return m[3]+'-'+m[1].padStart(2,'0');
+ if(m=s.match(/^(\d{1,2})[-\/](\d{4})$/))return m[2]+'-'+m[1].padStart(2,'0');
+ if(m=s.match(/^(\d{4})(\d{2})$/))return m[1]+'-'+m[2];
+ const d=new Date(s);return isNaN(d)?null:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+function toDate(s){s=String(s||'').trim();let m;
+ if(m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');
+ if(m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/))return m[3]+'-'+m[1].padStart(2,'0')+'-'+m[2].padStart(2,'0');
+ const d=new Date(s);return isNaN(d)?null:d.toISOString().slice(0,10)}
+function parseCSV(t){const rows=[];let r=[],f='',q=false;t=t.replace(/^﻿/,'');
+ for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c=='"')q=true;else if(c==','||c=='\t'){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);f='';if(r.some(x=>x.trim()!==''))rows.push(r);r=[]}else f+=c}
+ r.push(f);if(r.some(x=>x.trim()!==''))rows.push(r);return rows}
+const csvCell=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+const toCSV=rows=>rows.map(r=>r.map(csvCell).join(',')).join('\n');
+
+/* ---------- sample territory (fictional) ---------- */
+function sample(){let s=11;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+ const A=[['A1001','Lakeshore Cancer Institute','Academic',62],['A1002','Riverbend Oncology Associates','Community',41],['A1003','St. Brigid Health System','IDN',38],['A1004','Northgate Hematology & Oncology','Community',27],['A1005','Cedar Valley Medical Center','IDN',24],['A1006','Harborview Infusion Partners','Community',19],['A1007','Pinecrest Cancer Care','Community',15],['A1008','Metro University Hospital','Academic',14],['A1009','Summit Oncology Group','Community',11],['A1010','Bayside Regional Cancer Center','IDN',9],['A1011','Willow Creek Oncology','Community',6],['A1012','Eastfield Medical Oncology','Community',4]];
+ const price=9850,sales=[],patients=[],activity=[],access=[],bio=[];
+ const g=[.18,.09,.31,-.06,.14,.22,-.12,.04,.27,.35,-.04,.4];
+ const payers=['Medicare Part B','BlueCross PPO','Aetna Commercial','UnitedHealthcare MA','State Medicaid'];
+ A.forEach(([id,name,type,base],i)=>{
+  for(let y=2025;y<=2026;y++)for(let m=1;m<=12;m++){if(y==2026&&m>11)continue;
+   const t=(y-2025)*12+m-1,f=1+g[i]*t/12,u=Math.max(0,Math.round(base*f*(0.86+rnd()*0.28)));
+   const pyu=Math.round(base*(1+g[i]*(t-12)/12));
+   sales.push({id,name,type,m:y+'-'+String(m).padStart(2,'0'),sales:u*price,units:u,goal:y==2026?Math.round(Math.max(base,pyu)*1.1)*price:0});
+   if(y==2026){const np=Math.max(0,Math.round(base/9*(0.6+rnd()*0.9)));patients.push({id,m:'2026-'+String(m).padStart(2,'0'),np,ap:Math.round(base/2.2)})}}
+  sales.push({id,name,type,m:'2026-12',sales:0,units:0,goal:Math.round(base*(1+g[i]*.95)*1.1)*price,fut:1});
+  const calls=Math.round(3+base/5*rnd()+ (i%4==3?0:4));
+  for(let k=0;k<calls;k++){const d=new Date(2026,10,30-Math.floor(rnd()*110));const r=rnd();
+   activity.push({id,d:d.toISOString().slice(0,10),kind:r<.75?'Live call':r<.9?'Virtual call':'Speaker program',role:r<.7?'Account Manager':r<.82?'Medical Science Liaison':r<.92?'Field Reimbursement Manager':'Clinical Nurse Educator'})}
+  access.push({id,cov:Math.round(58+rnd()*38),payer:payers[Math.floor(rnd()*payers.length)],pa:rnd()<.55?'Y':'N'});
+  const el=Math.round(base/3+rnd()*6);bio.push({id,eligible_pts:el,tested_pts:Math.round(el*(type=='Community'?.48+rnd()*.3:.75+rnd()*.2))});
+ });
+ const D=(m,d)=>'2026-'+m+'-'+d,D7=(m,d)=>'2027-'+m+'-'+d;
+ return {sample:true,updated:'',meta:{territory:'Great Lakes North – ONC 214',am:'Account Manager',region:'Central',brand:'Brand X · 2L metastatic NSCLC',period:'H1 2027'},
+  sources:{sales:{rows:sales.filter(r=>!r.fut).concat(sales.filter(r=>r.fut)),file:'867_sp_distributor_2025-2026.csv',at:'2026-12-01'},patients:{rows:patients,file:'laad_claims_nov26.csv',at:'2026-12-01'},activity:{rows:activity,file:'veeva_calls_last120d.csv',at:'2026-12-01'},access:{rows:access,file:'mmit_payer_mix_q4.csv',at:'2026-11-15'}},
+  custom:[{id:'c1',name:'Biomarker testing (lab partner)',file:'lab_testing_ytd.csv',at:'2026-11-28',cols:[{name:'eligible_pts',agg:'sum'},{name:'tested_pts',agg:'sum'}],rows:bio}],
+  ov:{A1008:{tier:'A',strategy:'Pathway committee review in Feb; MSL-led data request open'},A1001:{strategy:'Protect share: hub enrollment + nurse educator in-service for new fellows'},A1003:{strategy:'IDN formulary pull-through across 4 infusion sites'},A1004:{strategy:'Recover decline: payer PA denials driving switches'},A1007:{strategy:'Re-engage after MD departure; identify new prescriber'}},
+  objectives:[{id:uid(),text:'Reach 105% of goal for H1 by closing the gap at declining community accounts',metric:'% to goal',base:'97%',target:'105%',status:'At risk',who:'AM, FRM, Access'},{id:uid(),text:'Raise biomarker testing in community accounts so eligible patients are identified at diagnosis',metric:'Testing rate, community',base:'62%',target:'80%',status:'On track',who:'Dx, MSL, CNE'},{id:uid(),text:'Cut time from prescription to first infusion with hub enrollment at every A-tier account',metric:'Median days to therapy',base:'11 days',target:'6 days',status:'On track',who:'Hub, FRM, SP/Trade'}],
+  swot:{s:'Strong share at Lakeshore and St. Brigid; consistent call reach on A-tier\nHub enrollment > 70% where FRM is engaged',o:'Metro University pathway review (Feb)\nCedar Valley adding two infusion chairs in Q1\nNew 1L data readout expected at ASCO',b:'PA denials at Northgate (commercial) driving switches\nCommunity biomarker testing lag; send-out turnaround 14+ days',r:'Competitor launch in Q1 with IDN contracting\nKey prescriber departure at Pinecrest'},
+  partners:[['Medical Science Liaison','J. Rivera','Lakeshore, Metro Univ.','Biomarker testing education; pathway data requests','Monthly',D('12','10')],['Key Account Director (IDN)','M. Chen','St. Brigid, Cedar Valley, Bayside','IDN formulary pull-through','Biweekly',D('12','08')],['Field Reimbursement Manager','A. Patel','Northgate, Riverbend','PA denial root cause; benefits verification','Weekly',D('12','04')],['Payer / Market Access','S. Moore','Territory','Commercial PA criteria update','Monthly',D('12','15')],['Clinical Nurse Educator','L. Brooks','Lakeshore, Harborview','Infusion reaction management in-services','Monthly',D('12','18')],['Patient Hub / Case Manager','Hub team','All A-tier','Enrollment and time to therapy','Weekly',D('12','05')],['Specialty Pharmacy / Trade','R. Diaz','Riverbend, Summit','SP dispense and 867 reconciliation','Quarterly',D7('01','12')],['Diagnostics / Biomarker Liaison','K. Nguyen','Community accounts','Reflex testing protocols','Monthly',D('12','16')],['Brand Marketing','Brand team','Territory','Speaker programs and resources','Quarterly',D7('01','20')],['Regional Sales Director','T. Walsh','Territory','Plan review and resource asks','Monthly',D('12','12')]].map(([role,name,focus,obj,cad,next])=>({id:uid(),role,name,focus,obj,cad,next})),
+  grid:{'A1001|Medical Science Liaison':'L','A1001|Clinical Nurse Educator':'S','A1001|Patient Hub / Case Manager':'S','A1002|Field Reimbursement Manager':'L','A1002|Specialty Pharmacy / Trade':'S','A1003|Key Account Director (IDN)':'L','A1003|Payer / Market Access':'S','A1004|Field Reimbursement Manager':'L','A1004|Payer / Market Access':'L','A1005|Key Account Director (IDN)':'L','A1006|Clinical Nurse Educator':'L','A1007|Diagnostics / Biomarker Liaison':'S','A1008|Medical Science Liaison':'L','A1008|Brand Marketing':'S','A1004|Diagnostics / Biomarker Liaison':'S','A1006|Patient Hub / Case Manager':'S'},
+  actions:[['Root-cause commercial PA denials at Northgate with FRM; bring 5 case examples','Northgate Hematology & Oncology','Field Reimbursement Manager',D('11','26'),'High','In progress'],['Request MSL support for Metro University pathway committee data review','Metro University Hospital','Medical Science Liaison',D('12','09'),'High','Not started'],['Schedule nurse educator in-service for new fellows','Lakeshore Cancer Institute','Clinical Nurse Educator',D('12','18'),'Medium','Not started'],['Align with KAD on St. Brigid formulary pull-through plan for 4 infusion sites','St. Brigid Health System','Key Account Director (IDN)',D('12','12'),'High','In progress'],['Identify new lead prescriber after MD departure','Pinecrest Cancer Care','Account Manager',D('11','20'),'Medium','Blocked'],['Introduce reflex biomarker testing protocol with Dx liaison','Riverbend Oncology Associates','Diagnostics / Biomarker Liaison',D7('01','15'),'Medium','Not started'],['Reconcile 867 vs SP dispense gap for Summit','Summit Oncology Group','Specialty Pharmacy / Trade',D7('01','12'),'Low','Not started'],['Confirm Q1 speaker program dates with brand team','Territory','Brand Marketing',D('11','30'),'Low','Done']].map(([text,acct,owner,due,pri,status])=>({id:uid(),text,acct,owner,due,pri,status})),
+  notes:'',tierF:'All',actF:'Open'}}
+function blank(){return {sample:false,updated:'',meta:{territory:'',am:'',region:'',brand:'',period:''},sources:{},custom:[],ov:{},objectives:[0,1,2].map(()=>({id:uid(),text:'',metric:'',base:'',target:'',status:'On track',who:''})),swot:{s:'',o:'',b:'',r:''},partners:ROLES.map(role=>({id:uid(),role,name:'',focus:'',obj:'',cad:'Monthly',next:''})),grid:{},actions:[],notes:'',tierF:'All',actF:'Open'}}
+
+/* ---------- state ---------- */
+let embedded={};try{embedded=JSON.parse(document.getElementById('plan-state').textContent||'{}')}catch(e){}
+let S=embedded&&embedded.meta?embedded:sample();
+let dirty=false,pending=null,blankArm=false,sortK='ty',sortD=-1,artifactApi=null,downloadsApi=null,readOnly=false;
+let draft=null;try{draft=JSON.parse(localStorage.getItem(DKEY)||'null')}catch(e){}
+const setPath=(p,v)=>{const ks=p.split('.');let o=S;for(let i=0;i<ks.length-1;i++){const k=ks[i];if(o[k]==null)o[k]={};o=o[k]}o[ks[ks.length-1]]=v};
+function markDirty(){dirty=true;try{localStorage.setItem(DKEY,JSON.stringify({at:Date.now(),base:S.updated||'',state:S}))}catch(e){}stat()}
+function stat(t){const el=document.getElementById('status');el.textContent=t||(readOnly?'View only':dirty?'Unsaved changes':S.updated?'Saved '+S.updated:'Not saved yet');el.className='status'+(dirty?' dirty':'')}
+let tt;function toast(m){let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';document.body.appendChild(el)}el.textContent=m;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,3200)}
+
+/* ---------- derive ---------- */
+function derive(){const sr=(S.sources.sales||{}).rows||[];const acc={},order=[];
+ sr.forEach(r=>{if(!acc[r.id]){acc[r.id]={id:r.id,name:r.name||r.id,type:r.type||'',ty:0,py:0,goal:0};order.push(r.id)}else{if(r.name)acc[r.id].name=r.name;if(r.type)acc[r.id].type=r.type}});
+ const actualMonths=sr.filter(r=>r.sales>0).map(r=>r.m).sort();const maxM=actualMonths[actualMonths.length-1]||null;
+ const Y=maxM?+maxM.slice(0,4):null,MM=maxM?+maxM.slice(5):0;const mon={act:Array(12).fill(0),goal:Array(12).fill(0),py:Array(12).fill(0)};
+ sr.forEach(r=>{const y=+r.m.slice(0,4),m=+r.m.slice(5);const a=acc[r.id];
+  if(y==Y){mon.act[m-1]+=r.sales;mon.goal[m-1]+=r.goal||0;if(m<=MM){a.ty+=r.sales;a.goal+=r.goal||0}}
+  else if(y==Y-1){mon.py[m-1]+=r.sales;if(m<=MM)a.py+=r.sales}});
+ const pr=(S.sources.patients||{}).rows||[];pr.forEach(r=>{const a=acc[r.id];if(!a)return;if(+r.m.slice(0,4)==Y){a.np=(a.np||0)+r.np}});
+ const ar=(S.sources.activity||{}).rows||[];const ref=ar.reduce((m,r)=>r.d>m?r.d:m,'');const cut=ref?new Date(new Date(ref)-90*864e5).toISOString().slice(0,10):'';
+ ar.forEach(r=>{const a=acc[r.id];if(a&&r.d>cut)a.calls=(a.calls||0)+1});
+ const xr=(S.sources.access||{}).rows||[];xr.forEach(r=>{const a=acc[r.id];if(a){a.cov=r.cov;a.payer=r.payer;a.pa=r.pa}});
+ const ccols=[];(S.custom||[]).forEach(c=>{c.cols.forEach(col=>{const key=c.id+':'+col.name;ccols.push({key,label:col.name.replace(/_/g,' '),src:c.name,agg:col.agg});const sums={},cnt={};
+  c.rows.forEach(r=>{if(!acc[r.id])return;const v=r[col.name];if(col.agg=='last'){sums[r.id]=v;return}const n=num(v);sums[r.id]=(sums[r.id]||0)+n;cnt[r.id]=(cnt[r.id]||0)+1});
+  Object.keys(sums).forEach(id=>{acc[id][key]=col.agg=='avg'?sums[id]/cnt[id]:sums[id]})})});
+ const list=order.map(id=>acc[id]);const ranked=list.slice().sort((a,b)=>b.ty-a.ty);const n=ranked.length;
+ ranked.forEach((a,i)=>{a.auto=i<Math.ceil(n*.25)?'A':i<Math.ceil(n*.6)?'B':'C';const o=(S.ov||{})[a.id]||{};a.tier=o.tier||a.auto;a.strategy=o.strategy||'';a.growth=a.py>0?a.ty/a.py-1:null;a.att=a.goal>0?a.ty/a.goal:null});
+ const T={ty:0,py:0,goal:0,np:0};list.forEach(a=>{T.ty+=a.ty;T.py+=a.py;T.goal+=a.goal;T.np+=a.np||0});
+ const engaged=list.filter(a=>a.calls>0).length;const covs=list.filter(a=>a.cov!=null);
+ return {list,ranked,Y,MM,maxM,mon,T,engaged,ref,ccols,hasP:pr.length>0,hasA:ar.length>0,hasX:xr.length>0,cov:covs.length?covs.reduce((s,a)=>s+a.cov,0)/covs.length:null}}
+
+/* ---------- render ---------- */
+function render(){const D=derive();window.__D=D;renderMeta(D);renderKPIs(D);renderBanner();renderOverview(D);renderSources();renderMapper();renderAccounts(D);renderStrategy();renderCollab(D);renderActions(D);document.getElementById('notes').value=S.notes||'';stat()}
+function renderMeta(D){const F=[['territory','Territory'],['am','Account manager'],['region','Region'],['brand','Brand / indication'],['period','Plan period']];
+ document.getElementById('meta').innerHTML=F.map(([k,l])=>`<div><label for="m-${k}">${l}</label><input id="m-${k}" data-k="meta.${k}" value="${esc(S.meta[k])}" placeholder="${l}"></div>`).join('');
+ document.getElementById('thru').textContent=D.maxM?`Sales data through ${MN[D.MM-1]} ${D.Y} · ${D.list.length} accounts`:'No sales data loaded yet'}
+function renderKPIs(D){const open=S.actions.filter(a=>a.status!='Done'),od=open.filter(a=>a.due&&a.due<today()).length;const g=D.T.py>0?D.T.ty/D.T.py-1:null,att=D.T.goal>0?D.T.ty/D.T.goal:null;
+ const k=[[D.maxM?fm(D.T.ty):'–','YTD net sales',att!=null?`<span class="${att>=1?'up':'dn'}">${pct(att)} to goal</span> (${fm(D.T.goal)})`:'Add a goal column'],[sgn(g),'Growth vs prior year',D.T.py?`${fm(D.T.py)} same period ${D.Y-1}`:''],[D.hasP?D.T.np.toLocaleString():'–','New patients YTD',D.hasP?'From patient / claims feed':'Import patient data'],[D.list.length?`${D.engaged}/${D.list.length}`:'–','Accounts engaged, 90 days',D.hasA?'CRM interactions':'Import CRM activity'],[open.length,'Open action items',od?`<span class="dn">${od} overdue</span>`:'None overdue']];
+ document.getElementById('kpis').innerHTML=k.map(([v,l,d])=>`<div class="kpi"><div class="k">${l}</div><div class="v">${esc(v)}</div><div class="d">${d}</div></div>`).join('')}
+function renderBanner(){const b=document.getElementById('banner');
+ if(draft&&draft.state&&draft.base===(S.updated||'')&&JSON.stringify(draft.state)!==JSON.stringify(S)&&!dirty){b.hidden=false;b.innerHTML=`<div class="wrap band" style="padding-block:10px"><span>You have unsaved edits from ${esc(new Date(draft.at).toLocaleString())} in this browser.</span><button class="sm pri" data-act="restoredraft">Restore them</button><button class="sm" data-act="dropdraft">Discard</button></div>`;return}
+ if(S.sample){b.hidden=false;b.innerHTML=`<div class="wrap band" style="padding-block:10px"><span>Showing sample data for a fictional territory. Import your files under <a href="#data">Data sources</a>, or start blank.</span><button class="sm" data-act="blank">Start a blank plan</button></div>`;return}
+ b.hidden=true}
+function renderOverview(D){const g=D.T.py>0?D.T.ty/D.T.py-1:null,att=D.T.goal>0?D.T.ty/D.T.goal:null;
+ document.getElementById('ovh').textContent=!D.maxM?'Performance':att!=null?`${pct(att)} of YTD goal, ${sgn(g)} vs ${D.Y-1}`:`${fm(D.T.ty)} YTD, ${sgn(g)} vs ${D.Y-1}`;
+ const lag=D.list.filter(a=>a.growth!=null&&a.growth<0).sort((a,b)=>(a.ty-a.py)-(b.ty-b.py));
+ document.getElementById('ovsub').textContent=!D.maxM?'Import primary sales data to see performance.':lag.length?`${lag.length} account${lag.length>1?'s are':' is'} below prior year; ${lag[0].name} accounts for the largest gap (${fm(lag[0].ty-lag[0].py)}).`:'Every account is at or above prior year.';
+ const tb=document.getElementById('topbars');if(!D.list.length){tb.innerHTML='<div class="empty">No accounts yet</div>'}else{const top=D.ranked.slice(0,8),mx=top[0].ty||1;
+  tb.innerHTML=top.map(a=>`<div class="bar"><span class="n"><span class="tier t${a.tier}">${a.tier}</span>${esc(a.name)}</span><span class="v">${fm(a.ty)}</span><span class="g ${a.growth>=0?'up':'dn'}">${sgn(a.growth)}</span><span class="t"><b style="width:${(a.ty/mx*100).toFixed(1)}%"></b></span></div>`).join('')+`<p class="note">Top ${top.length} = ${pct(top.reduce((s,a)=>s+a.ty,0)/(D.T.ty||1))} of territory sales</p>`}
+ drawChart()}
+function drawChart(){const el=document.getElementById('chart'),D=window.__D;if(!D)return;
+ if(!D.maxM){el.innerHTML='<div class="empty" style="position:absolute;inset:0">Import primary sales data to see monthly sales vs goal</div>';return}
+ const W=el.clientWidth,H=el.clientHeight,L=58,R=12,T=16,B=30,iw=W-L-R,ih=H-T-B;const mx=Math.max(...D.mon.act,...D.mon.goal,...D.mon.py)*1.08||1;
+ const step=Math.pow(10,Math.floor(Math.log10(mx/4)));const tk=[1,2,2.5,5,10].map(m=>m*step).find(s=>mx/s<=5);const top=Math.ceil(mx/tk)*tk;
+ const y=v=>T+ih-v/top*ih,bw=iw/12,x=i=>L+i*bw;let s='';
+ for(let v=0;v<=top+1e-6;v+=tk)s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${fm(v)}</text>`;
+ D.mon.act.forEach((v,i)=>{if(i<D.MM)s+=`<rect x="${x(i)+bw*.17}" y="${y(v)}" width="${bw*.66}" height="${Math.max(0,T+ih-y(v))}" fill="var(--em)" rx="1.5"/>`;else s+=`<rect x="${x(i)+bw*.17}" y="${T}" width="${bw*.66}" height="${ih}" fill="var(--surf)"/>`});
+ const pp=D.mon.py.map((v,i)=>[x(i)+bw/2,y(v)]).filter((_,i)=>D.mon.py[i]>0);if(pp.length)s+=`<polyline points="${pp.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--py)" stroke-width="2"/>`+pp.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="var(--py)"/>`).join('');
+ D.mon.goal.forEach((v,i)=>{if(v>0)s+=`<line x1="${x(i)+bw*.08}" x2="${x(i)+bw*.92}" y1="${y(v)}" y2="${y(v)}" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="5 3"/>`});
+ MN.forEach((m,i)=>{if(W<520&&i%2)return;s+=`<text x="${x(i)+bw/2}" y="${H-8}" text-anchor="middle">${W<520?m[0]:m}</text>`});
+ const li=D.MM-1,lv=D.mon.act[li],lg=D.mon.goal[li];if(lv){const lx=x(li)+bw/2,ly=y(Math.max(lv,lg))-10;s+=`<text x="${Math.min(lx,W-R-30)}" y="${Math.max(T+12,ly)}" text-anchor="middle" style="fill:var(--ink);font-weight:700">${fm(lv)}</text>`}
+ el.innerHTML=`<svg role="img" aria-label="Monthly sales versus goal and prior year">${s}</svg>`}
+const ro=new ResizeObserver(()=>drawChart());ro.observe(document.getElementById('chart'));
+
+function srcCard(key,o,data,custom){const on=data&&data.rows&&data.rows.length;const ids=on?new Set(data.rows.map(r=>r.id)).size:0;
+ const fields=custom?'Joins on account_id; any other columns become account metrics.':'Fields: '+o.fields.map(f=>f[1]?`<b>${f[0]}</b>`:f[0]).join(', ');
+ return `<div class="src ${on?'on':''}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><h3>${esc(o.name)}</h3>${custom?`<button class="x" title="Remove source" data-act="rmcustom" data-id="${esc(key)}">×</button>`:''}</div>
+ <p class="f">${custom?'Additional source':esc(o.desc)}</p><p class="f">${fields}</p>
+ <p class="st">${on?`${data.rows.length.toLocaleString()} rows · ${ids} accounts`:'<span style="color:var(--mute)">Not connected</span>'}</p>
+ ${on?`<p class="f">${esc(data.file||'pasted data')} · imported ${esc(data.at||'')}</p>`:''}
+ ${custom&&on?`<div class="f">${data.cols.map((c,i)=>`<label style="display:flex;gap:8px;align-items:center;margin-top:4px"><span style="flex:1">${esc(c.name)}</span><select class="sm" style="width:auto" data-k="custom.${(S.custom||[]).findIndex(x=>x.id==key)}.cols.${i}.agg" data-r="1"><option value="sum" ${c.agg=='sum'?'selected':''}>sum</option><option value="avg" ${c.agg=='avg'?'selected':''}>average</option><option value="last" ${c.agg=='last'?'selected':''}>latest value</option></select></label>`).join('')}</div>`:''}
+ <div class="btns"><label class="filebtn">${on?'Replace CSV':'Upload CSV'}<input type="file" accept=".csv,.tsv,.txt,text/csv" data-src="${esc(key)}"></label><button class="sm" data-act="paste" data-src="${esc(key)}">Paste</button>${custom?'':`<button class="sm ghost" data-act="tpl" data-src="${key}">Template</button>`}${on?`<button class="sm ghost" data-act="clear" data-src="${esc(key)}">Clear</button>`:''}</div></div>`}
+function renderSources(){document.getElementById('srcs').innerHTML=Object.keys(SRC).map(k=>srcCard(k,SRC[k],S.sources[k])).join('')+(S.custom||[]).map(c=>srcCard(c.id,{name:c.name},c,true)).join('')}
+function startImport(src,name,text){const rows=parseCSV(text);if(rows.length<2){toast('That file has no data rows');return}
+ const headers=rows[0].map(h=>h.trim()),body=rows.slice(1),nh=headers.map(norm);const map={};
+ if(SRC[src])SRC[src].fields.forEach(([f,,al])=>{let i=nh.indexOf(norm(f));if(i<0)i=nh.findIndex(h=>al.includes(h));if(i<0)i=nh.findIndex(h=>al.some(a=>a.length>3&&h.includes(a)));map[f]=i});
+ else{let i=nh.findIndex(h=>SRC.sales.fields[0][2].includes(h)||h=='accountid');map.account_id=i;map.cols=headers.map((h,j)=>j).filter(j=>j!==i)}
+ pending={src,name,headers,body,map,mode:'replace',cname:src=='__new'?'':((S.custom||[]).find(c=>c.id==src)||{}).name};renderMapper();document.getElementById('mapper').scrollIntoView({block:'start',behavior:'smooth'})}
+function renderMapper(){const m=document.getElementById('mapper');if(!pending){m.innerHTML='';return}const P=pending,cust=!SRC[P.src];
+ const opts=sel=>`<option value="-1">— not in file —</option>`+P.headers.map((h,i)=>`<option value="${i}" ${i==sel?'selected':''}>${esc(h)}</option>`).join('');
+ const flds=cust?[['account_id',1]]:SRC[P.src].fields;const miss=flds.filter(f=>f[1]&&!(P.map[f[0]]>=0));
+ m.innerHTML=`<div class="mapper"><h3>Map columns: ${esc(cust?(P.cname||'New source'):SRC[P.src].name)}</h3><p class="note" style="margin-top:4px">${esc(P.name)} · ${P.body.length.toLocaleString()} rows. Check each field matches the right column.</p>
+ ${cust?`<div class="mapgrid"><div><label for="cname">Source name <span class="req">*</span></label><input id="cname" value="${esc(P.cname||'')}" placeholder="e.g. Speaker programs, GPO contracts"></div></div>`:''}
+ <div class="mapgrid">${flds.map(([f,r])=>`<div><label for="mp-${f}">${f.replace(/_/g,' ')} ${r?'<span class="req">*</span>':''}</label><select id="mp-${f}" data-map="${f}">${opts(P.map[f])}</select></div>`).join('')}</div>
+ ${cust?`<p class="fl">Columns to bring in as account metrics</p><div class="chips">${P.headers.map((h,i)=>i==P.map.account_id?'':`<button class="chip ${P.map.cols.includes(i)?'on':''}" data-act="togcol" data-i="${i}">${esc(h)}</button>`).join('')}</div>`:''}
+ <div class="scroll" style="margin:12px 0"><table><thead><tr>${P.headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${P.body.slice(0,3).map(r=>`<tr>${P.headers.map((_,i)=>`<td>${esc(r[i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">${cust?'':`<select id="mmode" style="width:auto"><option value="replace">Replace existing rows</option><option value="append" ${P.mode=='append'?'selected':''}>Append to existing rows</option></select>`}
+ <button class="pri" data-act="doimport" ${miss.length?'disabled':''}>Import ${P.body.length.toLocaleString()} rows</button><button data-act="cancelimport">Cancel</button>
+ ${miss.length?`<span class="req" style="font-size:14px">Map required: ${miss.map(f=>f[0]).join(', ')}</span>`:''}</div></div>`}
+function doImport(){const P=pending,g=(r,f)=>P.map[f]>=0?String(r[P.map[f]]??'').trim():'';let rows=[],bad=0;
+ if(P.src=='sales')P.body.forEach(r=>{const m=toMonth(g(r,'month')),id=g(r,'account_id');if(!m||!id){bad++;return}rows.push({id,name:g(r,'account_name'),type:g(r,'account_type'),m,sales:num(g(r,'sales')),units:num(g(r,'units')),goal:num(g(r,'goal'))})});
+ else if(P.src=='patients')P.body.forEach(r=>{const m=toMonth(g(r,'month')),id=g(r,'account_id');if(!m||!id){bad++;return}rows.push({id,m,np:num(g(r,'new_patients')),ap:num(g(r,'active_patients'))})});
+ else if(P.src=='activity')P.body.forEach(r=>{const d=toDate(g(r,'date')),id=g(r,'account_id');if(!d||!id){bad++;return}rows.push({id,d,kind:g(r,'activity'),role:g(r,'role')})});
+ else if(P.src=='access')P.body.forEach(r=>{const id=g(r,'account_id');if(!id){bad++;return}let c=num(g(r,'covered_pct'));if(c>0&&c<=1)c*=100;rows.push({id,cov:Math.round(c),payer:g(r,'top_payer'),pa:g(r,'pa_required')})});
+ else{const nm=(document.getElementById('cname')||{}).value?.trim();if(!nm){toast('Give this source a name');return}
+  const cols=P.map.cols.map(i=>({name:P.headers[i],agg:P.body.slice(0,20).every(r=>r[i]===''||isFinite(num(r[i]))&&/\d/.test(r[i]))?'sum':'last'}));
+  rows=P.body.filter(r=>g(r,'account_id')).map(r=>{const o={id:g(r,'account_id')};P.map.cols.forEach(i=>o[P.headers[i]]=r[i]);return o});
+  S.custom=S.custom||[];const ex=S.custom.find(c=>c.id==P.src);const rec={id:ex?ex.id:'c'+uid(),name:nm,file:P.name,at:today(),cols,rows};if(ex)Object.assign(ex,rec);else S.custom.push(rec)}
+ if(SRC[P.src]){const prev=(S.sources[P.src]||{}).rows||[];const mode=(document.getElementById('mmode')||{}).value||'replace';S.sources[P.src]={rows:mode=='append'?prev.concat(rows):rows,file:P.name,at:today()}}
+ S.sample=false;pending=null;markDirty();render();toast(`Imported ${rows.length.toLocaleString()} rows${bad?`, skipped ${bad} without an account or date`:''}`)}
+
+function renderAccounts(D){const tf=S.tierF||'All';document.getElementById('tierf').innerHTML=['All','A','B','C'].map(t=>`<button class="chip ${tf==t?'on':''}" data-act="tierf" data-v="${t}">${t=='All'?'All tiers':'Tier '+t} (${t=='All'?D.list.length:D.list.filter(a=>a.tier==t).length})</button>`).join('');
+ const t=document.getElementById('acctt');if(!D.list.length){t.innerHTML='<tbody><tr><td><div class="empty">Accounts appear here once primary sales data is imported</div></td></tr></tbody>';return}
+ const cols=[['name','Account',0],['tier','Tier',0],['ty','YTD sales',1],['growth','vs PY',1],['att','% goal',1]];if(D.hasP)cols.push(['np','New pts',1]);if(D.hasA)cols.push(['calls','Calls 90d',1]);if(D.hasX)cols.push(['cov','Covered',1]);D.ccols.forEach(c=>cols.push([c.key,c.label,1]));
+ let rows=D.list.filter(a=>tf=='All'||a.tier==tf).sort((a,b)=>{const x=a[sortK],y=b[sortK];return (typeof x=='string'?String(x).localeCompare(y):(x??-1e18)-(y??-1e18))*sortD});
+ const cell=(a,k)=>k=='ty'?fm(a.ty):k=='growth'?`<span class="${a.growth>=0?'up':'dn'}">${sgn(a.growth)}</span>`:k=='att'?pct(a.att):k=='cov'?(a.cov!=null?a.cov+'%'+(a.pa=='Y'?' · PA':''):'–'):a[k]==null?'–':typeof a[k]=='number'?(Math.round(a[k]*10)/10).toLocaleString():esc(a[k]);
+ t.innerHTML=`<thead><tr>${cols.map(([k,l,n])=>`<th data-sort="${esc(k)}" class="${n?'num':''}">${esc(l)}${sortK==k?(sortD>0?' ↑':' ↓'):''}</th>`).join('')}<th>Account strategy</th></tr></thead><tbody>${rows.map(a=>{const i=esc(a.id);return `<tr>${cols.map(([k,l,n])=>k=='name'?`<td data-l="Account"><div class="acct"><span class="tier t${a.tier}">${a.tier}</span><div>${esc(a.name)}<small>${esc(a.type||'')}${a.type?' · ':''}${i}</small></div></div></td>`:k=='tier'?`<td data-l="Tier"><select data-k="ov.${i}.tier" data-r="1" style="width:auto"><option value="">Auto (${a.auto})</option>${['A','B','C'].map(x=>`<option ${((S.ov||{})[a.id]||{}).tier==x?'selected':''}>${x}</option>`).join('')}</select></td>`:`<td class="${n?'num':''}" data-l="${esc(l)}">${cell(a,k)}</td>`).join('')}<td data-l="Strategy" style="min-width:220px"><input data-k="ov.${i}.strategy" value="${esc(a.strategy)}" placeholder="Key strategy / next step"></td></tr>`}).join('')}</tbody>`}
+
+function renderStrategy(){const st=['On track','At risk','Off track'];
+ document.getElementById('objs').innerHTML=S.objectives.map((o,i)=>`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>Objective ${i+1}</h3><div style="display:flex;gap:4px;align-items:center"><select class="o-${esc(o.status)}" data-k="objectives.${i}.status" data-r="1" style="width:auto">${st.map(s=>`<option ${o.status==s?'selected':''}>${s}</option>`).join('')}</select><button class="x" data-act="rmobj" data-i="${i}" title="Remove">×</button></div></div>
+ <textarea data-k="objectives.${i}.text" rows="3" placeholder="What will be true by the end of the plan period?">${esc(o.text)}</textarea>
+ <div class="row2"><div><label class="fl">Metric</label><input data-k="objectives.${i}.metric" value="${esc(o.metric)}"></div><div><label class="fl">Baseline</label><input data-k="objectives.${i}.base" value="${esc(o.base)}"></div><div><label class="fl">Target</label><input data-k="objectives.${i}.target" value="${esc(o.target)}"></div></div>
+ <div><label class="fl">Partners involved</label><input data-k="objectives.${i}.who" value="${esc(o.who)}" placeholder="e.g. MSL, FRM, Hub"></div></div>`).join('');
+ const Q=[['s','Strengths'],['o','Opportunities'],['b','Barriers to access & uptake'],['r','Competitive threats & risks']];
+ document.getElementById('swot').innerHTML=Q.map(([k,l])=>`<div class="card"><h3>${l}</h3><textarea data-k="swot.${k}" rows="4">${esc(S.swot[k])}</textarea></div>`).join('')}
+
+function renderCollab(D){const accts=D.ranked.filter(a=>a.tier=='A').concat(D.ranked.filter(a=>a.tier!='A')).slice(0,Math.max(8,D.ranked.filter(a=>a.tier=='A').length));const roles=S.partners.map(p=>p.role);const g=S.grid||{};
+ const t=document.getElementById('gridt');if(!accts.length){t.innerHTML='<tbody><tr><td><div class="empty">Priority accounts appear once sales data is imported</div></td></tr></tbody>'}else
+ t.innerHTML=`<thead><tr><th style="vertical-align:bottom">Priority account</th>${roles.map(r=>`<th class="r" title="${esc(r)}">${esc(SHORT[r]||r)}</th>`).join('')}</tr></thead><tbody>${accts.map(a=>`<tr><td><div class="acct"><span class="tier t${a.tier}">${a.tier}</span><span>${esc(a.name)}</span></div></td>${roles.map(r=>{const v=g[a.id+'|'+r]||'';return `<td class="c"><button class="cell ${v||'N'}" data-act="cell" data-key="${esc(a.id+'|'+r)}" aria-label="${esc(a.name+', '+r)}">${v=='L'?'Lead':v=='S'?'Support':'·'}</button></td>`}).join('')}</tr>`).join('')}</tbody>`;
+ const cad=['Weekly','Biweekly','Monthly','Quarterly','As needed'];
+ document.getElementById('partt').innerHTML=`<thead><tr><th>Function</th><th>Name</th><th>Focus accounts</th><th>Shared objective</th><th>Cadence</th><th>Next touchpoint</th><th></th></tr></thead><tbody>${S.partners.map((p,i)=>`<tr><td data-l="Function"><input data-k="partners.${i}.role" value="${esc(p.role)}" data-r="1" style="min-width:170px;font-weight:600"></td><td data-l="Name"><input data-k="partners.${i}.name" value="${esc(p.name)}" style="min-width:110px"></td><td data-l="Focus"><input data-k="partners.${i}.focus" value="${esc(p.focus)}" style="min-width:160px"></td><td data-l="Objective"><input data-k="partners.${i}.obj" value="${esc(p.obj)}" style="min-width:200px"></td><td data-l="Cadence"><select data-k="partners.${i}.cad" style="width:auto">${cad.map(c=>`<option ${p.cad==c?'selected':''}>${c}</option>`).join('')}</select></td><td data-l="Next"><input type="date" data-k="partners.${i}.next" value="${esc(p.next)}"></td><td><button class="x" data-act="rmpartner" data-i="${i}" title="Remove">×</button></td></tr>`).join('')}</tbody>`}
+
+function renderActions(D){const td=today(),A=S.actions,open=A.filter(a=>a.status!='Done'),od=open.filter(a=>a.due&&a.due<td),soon=open.filter(a=>a.due&&a.due>=td&&a.due<=new Date(Date.now()+14*864e5).toISOString().slice(0,10));
+ document.getElementById('asum').innerHTML=`<span><b>${open.length}</b>open</span><span class="${od.length?'dn':''}"><b>${od.length}</b>overdue</span><span><b>${soon.length}</b>due in 14 days</span><span><b>${A.length-open.length}</b>done</span>`;
+ const F=S.actF||'Open';document.getElementById('actf').innerHTML=['Open','Overdue','Done','All'].map(f=>`<button class="chip ${F==f?'on':''}" data-act="actf" data-v="${f}">${f}</button>`).join('');
+ const owners=['Account Manager'].concat(S.partners.map(p=>p.role));const accts=['Territory'].concat(D.ranked.map(a=>a.name));
+ const list=A.map((a,i)=>[a,i]).filter(([a])=>F=='All'||(F=='Open'&&a.status!='Done')||(F=='Done'&&a.status=='Done')||(F=='Overdue'&&a.status!='Done'&&a.due&&a.due<td)).sort((x,y)=>(x[0].due||'9')<(y[0].due||'9')?-1:1);
+ const st=['Not started','In progress','Blocked','Done'],pr=['High','Medium','Low'];
+ document.getElementById('actt').innerHTML=`<thead><tr><th>Action</th><th>Account</th><th>Owner / function</th><th>Due</th><th>Priority</th><th>Status</th><th></th></tr></thead><tbody>${list.length?list.map(([a,i])=>`<tr class="${a.status=='Done'?'done':a.due&&a.due<td?'over':''}"><td data-l="Action" style="min-width:260px"><input data-k="actions.${i}.text" value="${esc(a.text)}" placeholder="What needs to happen"></td><td data-l="Account"><input list="acctlist" data-k="actions.${i}.acct" value="${esc(a.acct)}" style="min-width:170px"></td><td data-l="Owner"><input list="ownlist" data-k="actions.${i}.owner" value="${esc(a.owner)}" style="min-width:170px"></td><td data-l="Due" class="due"><input type="date" data-k="actions.${i}.due" data-r="1" value="${esc(a.due)}"></td><td data-l="Priority"><select data-k="actions.${i}.pri" style="width:auto">${pr.map(p=>`<option ${a.pri==p?'selected':''}>${p}</option>`).join('')}</select></td><td data-l="Status"><select class="s-${esc(a.status)}" data-k="actions.${i}.status" data-r="1" style="width:auto">${st.map(s=>`<option ${a.status==s?'selected':''}>${s}</option>`).join('')}</select></td><td><button class="x" data-act="rmaction" data-i="${i}" title="Delete">×</button></td></tr>`).join(''):`<tr><td colspan="7"><div class="empty">No ${F.toLowerCase()} action items</div></td></tr>`}</tbody>`+
+ `<datalist id="acctlist">${accts.map(a=>`<option value="${esc(a)}">`).join('')}</datalist><datalist id="ownlist">${owners.map(a=>`<option value="${esc(a)}">`).join('')}</datalist>`}
+
+/* ---------- save / export ---------- */
+function buildDoc(){const st=JSON.stringify(S).replace(/</g,'\\u003c');
+ return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>'+
+ '<title>Oncology Territory Plan</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">\n<style id="css">'+CSS+'</style>\n<div id="root">'+ROOT_HTML+'</div>\n<script type="application/json" id="plan-state">'+st+'<\/script>\n<script id="app">'+APP+'<\/script></body></html>'}
+async function save(){if(readOnly){toast('You have view access only; download a backup to keep your edits');return}
+ if(!artifactApi){try{localStorage.setItem(DKEY,JSON.stringify({at:Date.now(),base:S.updated||'',state:S}))}catch(e){}toast('Saved in this browser only. Download a backup to keep it elsewhere.');return}
+ const prev=S.updated;S.updated=new Date().toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});stat('Saving…');
+ try{try{localStorage.removeItem(DKEY)}catch(e){}await artifactApi.publish(buildDoc());dirty=false;stat()}catch(e){S.updated=prev;
+  if(e&&(e.code=='not_writer'||e.code=='not_granted')){readOnly=true;toast('This copy is view only. Download a backup to keep your edits.');markDirty()}
+  else if(e&&e.code=='conflict'){toast('Someone saved a newer version; reloading it.')}else{toast('Save failed: '+((e&&e.message)||'try again'));markDirty()}}}
+async function dl(name,data){if(downloadsApi){try{await downloadsApi.save({filename:name,data});return}catch(e){if(e&&e.code=='declined')return}}
+ showText(name,data)}
+function showText(name,data){const m=document.getElementById('mapper');m.innerHTML=`<div class="mapper"><h3>${esc(name)}</h3><p class="note">Download isn't available here. Select all and copy into a file.</p><textarea rows="10" style="margin-top:10px;font-family:ui-monospace,monospace;font-size:13px" readonly>${esc(data)}</textarea><div style="margin-top:8px"><button class="sm" data-act="cancelimport">Close</button></div></div>`;m.scrollIntoView({block:'start',behavior:'smooth'})}
+const TPL={sales:[['account_id','account_name','account_type','month','sales','units','goal'],['A1001','Lakeshore Cancer Institute','Academic','2026-01','610000','62','650000']],patients:[['account_id','month','new_patients','active_patients'],['A1001','2026-01','6','28']],activity:[['account_id','date','activity','role'],['A1001','2026-11-14','Live call','Account Manager']],access:[['account_id','covered_pct','top_payer','pa_required'],['A1001','86','Medicare Part B','N']]};
+
+/* ---------- events ---------- */
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset.k&&el.type!=='date'&&el.tagName!=='SELECT'){setPath(el.dataset.k,el.value);markDirty();if(el.dataset.k.startsWith('meta.')||el.dataset.k.startsWith('partners.'))return}});
+document.addEventListener('change',e=>{const el=e.target;
+ if(el.dataset.k){setPath(el.dataset.k,el.value);markDirty();if(el.dataset.r||el.tagName=='SELECT'||el.type=='date')render();return}
+ if(el.dataset.map&&pending){pending.map[el.dataset.map]=+el.value;if(!SRC[pending.src]&&el.dataset.map=='account_id')pending.map.cols=pending.headers.map((h,j)=>j).filter(j=>j!==+el.value);const c=document.getElementById('cname');if(c)pending.cname=c.value;renderMapper();return}
+ if(el.id=='mmode'&&pending){pending.mode=el.value;return}
+ if(el.dataset.src&&el.files&&el.files[0]){const f=el.files[0],src=el.dataset.src;f.text().then(t=>startImport(src,f.name,t));el.value='';return}
+ if(el.id=='restore'&&el.files[0]){el.files[0].text().then(t=>{try{const o=JSON.parse(t);if(!o.meta)throw 0;S=o;markDirty();render();toast('Plan restored from backup. Save to keep it.')}catch(x){toast('That file is not a plan backup')}});el.value=''}});
+document.addEventListener('click',e=>{const th=e.target.closest('th[data-sort]');if(th){const k=th.dataset.sort;if(sortK==k)sortD=-sortD;else{sortK=k;sortD=k=='name'||k=='tier'?1:-1}renderAccounts(window.__D);return}
+ const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,i=+b.dataset.i;
+ if(a=='save')save();
+ else if(a=='cell'){const k=b.dataset.key,v=(S.grid[k]||'');S.grid[k]=v==''?'L':v=='L'?'S':'';if(!S.grid[k])delete S.grid[k];markDirty();renderCollab(window.__D)}
+ else if(a=='tierf'){S.tierF=b.dataset.v;renderAccounts(window.__D)}
+ else if(a=='actf'){S.actF=b.dataset.v;renderActions(window.__D)}
+ else if(a=='addaction'){S.actions.push({id:uid(),text:'',acct:'Territory',owner:'Account Manager',due:new Date(Date.now()+14*864e5).toISOString().slice(0,10),pri:'Medium',status:'Not started'});if(S.actF=='Done'||S.actF=='Overdue')S.actF='Open';markDirty();render();const ins=document.querySelectorAll('#actt input[data-k$=".text"]');const last=[...ins].find(x=>x.dataset.k=='actions.'+(S.actions.length-1)+'.text');last&&last.focus()}
+ else if(a=='rmaction'){S.actions.splice(i,1);markDirty();render()}
+ else if(a=='addobj'){S.objectives.push({id:uid(),text:'',metric:'',base:'',target:'',status:'On track',who:''});markDirty();renderStrategy()}
+ else if(a=='rmobj'){S.objectives.splice(i,1);markDirty();renderStrategy()}
+ else if(a=='addpartner'){S.partners.push({id:uid(),role:'New partner',name:'',focus:'',obj:'',cad:'Monthly',next:''});markDirty();render()}
+ else if(a=='rmpartner'){S.partners.splice(i,1);markDirty();render()}
+ else if(a=='paste'){const src=b.dataset.src;const m=document.getElementById('mapper');pending=null;m.innerHTML=`<div class="mapper"><h3>Paste CSV</h3><p class="note">Paste rows copied from Excel, a report export or a query result, with the header row first.</p><textarea id="pastebox" rows="8" style="margin-top:10px;font-family:ui-monospace,monospace;font-size:14px"></textarea><div style="display:flex;gap:8px;margin-top:8px"><button class="pri sm" data-act="pastego" data-src="${esc(src)}">Continue</button><button class="sm" data-act="cancelimport">Cancel</button></div></div>`;m.scrollIntoView({block:'start',behavior:'smooth'});document.getElementById('pastebox').focus()}
+ else if(a=='pastego'){startImport(b.dataset.src,'pasted data',document.getElementById('pastebox').value)}
+ else if(a=='doimport')doImport();
+ else if(a=='cancelimport'){pending=null;renderMapper()}
+ else if(a=='togcol'){const c=document.getElementById('cname');if(c)pending.cname=c.value;const j=+b.dataset.i;pending.map.cols=pending.map.cols.includes(j)?pending.map.cols.filter(x=>x!=j):pending.map.cols.concat(j).sort((x,y)=>x-y);renderMapper()}
+ else if(a=='addcustom'){const m=document.getElementById('mapper');pending=null;m.innerHTML=`<div class="mapper"><h3>Add another source</h3><p class="note">Any CSV with an account_id column: speaker programs, GPO / 340B status, lab testing, sample requests, territory alignment. Numeric columns are summed per account by default.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><label class="filebtn">Upload CSV<input type="file" accept=".csv,.tsv,.txt,text/csv" data-src="__new"></label><button class="sm" data-act="paste" data-src="__new">Paste</button><button class="sm" data-act="cancelimport">Cancel</button></div></div>`;m.scrollIntoView({block:'start',behavior:'smooth'})}
+ else if(a=='rmcustom'){S.custom=S.custom.filter(c=>c.id!=b.dataset.id);markDirty();render()}
+ else if(a=='clear'){const s=b.dataset.src;if(SRC[s])delete S.sources[s];else{const c=S.custom.find(x=>x.id==s);if(c){c.rows=[]}}markDirty();render()}
+ else if(a=='tpl'){const s=b.dataset.src;dl(s+'_template.csv',toCSV(TPL[s]))}
+ else if(a=='expactions'){dl('action_items.csv',toCSV([['Action','Account','Owner','Due','Priority','Status']].concat(S.actions.map(x=>[x.text,x.acct,x.owner,x.due,x.pri,x.status]))))}
+ else if(a=='expacct'){const D=window.__D;dl('account_summary.csv',toCSV([['account_id','account','type','tier','ytd_sales','py_sales','growth','pct_goal','new_patients','calls_90d','covered_pct'].concat(D.ccols.map(c=>c.label),['strategy'])].concat(D.ranked.map(x=>[x.id,x.name,x.type,x.tier,Math.round(x.ty),Math.round(x.py),x.growth==null?'':x.growth.toFixed(3),x.att==null?'':x.att.toFixed(3),x.np??'',x.calls??'',x.cov??''].concat(D.ccols.map(c=>x[c.key]??''),[x.strategy])))))}
+ else if(a=='expjson'){dl('territory_plan_backup.json',JSON.stringify(S,null,1))}
+ else if(a=='blank'){if(!blankArm){blankArm=true;document.querySelectorAll('[data-act=blank]').forEach(x=>x.textContent='Click again to clear all data');setTimeout(()=>{blankArm=false;document.querySelectorAll('[data-act=blank]').forEach(x=>x.textContent='Start a blank plan')},4000);return}
+  blankArm=false;const u=S.updated;S=blank();S.updated=u;markDirty();render();toast('Blank plan ready. Fill in the header, then import data.')}
+ else if(a=='restoredraft'){S=draft.state;draft=null;dirty=true;render()}
+ else if(a=='dropdraft'){draft=null;try{localStorage.removeItem(DKEY)}catch(x){}render()}});
+window.addEventListener('beforeunload',e=>{if(dirty&&artifactApi&&!readOnly){e.preventDefault()}});
+
+render();
+if(window.claude&&window.claude.use){window.claude.use('artifact').then(x=>{artifactApi=x}).catch(()=>{});window.claude.use('downloads').then(x=>{downloadsApi=x}).catch(()=>{})}
+}</script>
