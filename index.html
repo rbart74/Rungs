@@ -130,6 +130,16 @@ section{padding-block:36px}
 .rpe button[aria-pressed=true]{background:#fff;color:var(--blue2);border-color:#fff}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:24px}.lfig{min-height:150px}.two{grid-template-columns:1fr}}
 @media(max-width:520px){.tab{padding:8px 9px;font-size:15px}.logo span{display:none}}
+@media(max-width:430px){.tab{padding:8px 7px;font-size:14px}nav .wrap{gap:2px}}
+.mchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.mchips button{border:2px solid var(--c);background:transparent;color:var(--ink);border-radius:99px;padding:6px 14px;font-weight:700;min-height:40px}
+.mchips button:hover{background:var(--c);color:#fff}
+.mw{scroll-margin-top:calc(70px + env(safe-area-inset-top,0px))}
+.mw .sw{display:flex;align-items:flex-end;padding:12px 14px;color:#fff}
+.mw .sw b{font-size:26px;font-weight:900;letter-spacing:-.02em}
+.exl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px 12px}
+.pc .exb{color:var(--ink);text-decoration-color:var(--line);font-size:15px}
+.pc .exb b{font-weight:500}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -139,6 +149,7 @@ section{padding-block:36px}
   <div class="logo"><svg viewBox="0 0 22 22" fill="none" stroke="#fff" stroke-width="2.6"><path d="M5 2v18M17 2v18M5 6h12M5 11h12M5 16h12"/></svg><span>Rungs</span></div>
   <button class="tab" data-v="today">Today</button>
   <button class="tab" data-v="programs">Programs</button>
+  <button class="tab" data-v="workouts">Workouts</button>
   <button class="tab" data-v="progress">Progress</button>
 </div></nav>
 
@@ -153,7 +164,7 @@ const EX = {
   squat:'Goblet squat', rdl:'Romanian deadlift', press:'DB shoulder press', row:'Bent-over row', lunge:'Reverse lunge', bench:'Floor press',
   pushup:'Push-up', burpee:'Burpee', climber:'Mountain climber', jsquat:'Jump squat', plank:'Plank', hk:'High knees', skater:'Skater hop',
   swing:'KB swing', dead:'Dead bug', glute:'Glute bridge', cat:'Cat-cow', pigeon:'Pigeon stretch', wgs:'World\'s greatest stretch', hip:'90/90 hip switch',
-  thor:'Thoracic rotation', down:'Down dog to cobra', pwalk:'Power walk', ewalk:'Easy walk', walk:'Brisk walk', dbbench:'DB bench press', ibench:'Incline DB press', arnold:'Arnold press', skull:'DB skull crusher', dbthrust:'DB hip thrust', dblunge:'DB walking lunge', farmer:'Farmer carry', dbchop:'DB woodchop', thruster:'DB thruster', mshoulder:'Machine shoulder press', mchest:'Machine chest press', pecdeck:'Pec deck fly', pushdn:'Cable triceps pushdown', pulldn:'Lat pulldown', crow:'Seated cable row', rpec:'Reverse pec deck', face:'Cable face pull', legpress:'Leg press', legext:'Leg extension', legcurl:'Seated leg curl', calfm:'Seated calf raise', tri:'Overhead triceps extension', lat:'Lateral raise', pike:'Pike push-up', dip:'Bench dip', fly:'Rear delt fly', ren:'Renegade row', pull:'DB pullover', shrug:'Shrug', sup:'Superman', step:'Step-up', calf:'Calf raise', sumo:'Sumo squat', wall:'Wall sit', bss:'Split squat', curl:'Hammer curl', sit:'Sit-up'
+  thor:'Thoracic rotation', down:'Down dog to cobra', pwalk:'Power walk', ewalk:'Easy walk', walk:'Brisk walk', dbcurl:'DB biceps curl', icurl:'Incline DB curl', conc:'Concentration curl', ccurl:'Cable curl', preach:'Machine preacher curl', kick:'DB kickback', cgp:'Close-grip DB press', ohcable:'Overhead cable extension', dbfly:'DB chest fly', cfly:'Cable crossover', sarow:'Single-arm DB row', mrow:'Machine row', frontr:'Front raise', clat:'Cable lateral raise', gkick:'Cable glute kickback', abd:'Hip abduction machine', ccrunch:'Cable crunch', rcrunch:'Reverse crunch', splank:'Side plank', dbbench:'DB bench press', ibench:'Incline DB press', arnold:'Arnold press', skull:'DB skull crusher', dbthrust:'DB hip thrust', dblunge:'DB walking lunge', farmer:'Farmer carry', dbchop:'DB woodchop', thruster:'DB thruster', mshoulder:'Machine shoulder press', mchest:'Machine chest press', pecdeck:'Pec deck fly', pushdn:'Cable triceps pushdown', pulldn:'Lat pulldown', crow:'Seated cable row', rpec:'Reverse pec deck', face:'Cable face pull', legpress:'Leg press', legext:'Leg extension', legcurl:'Seated leg curl', calfm:'Seated calf raise', tri:'Overhead triceps extension', lat:'Lateral raise', pike:'Pike push-up', dip:'Bench dip', fly:'Rear delt fly', ren:'Renegade row', pull:'DB pullover', shrug:'Shrug', sup:'Superman', step:'Step-up', calf:'Calf raise', sumo:'Sumo squat', wall:'Wall sit', bss:'Split squat', curl:'Hammer curl', sit:'Sit-up'
 };
 const HOW = {
   squat:'Hold one dumbbell upright against your chest. Feet a little wider than hips, sit your hips down and back until thighs are about parallel, chest tall, knees tracking over toes. Drive through your whole foot to stand.',
@@ -217,7 +228,26 @@ const HOW = {
   legpress:'Sit with your back flat on the pad and feet hip width on the platform. Release the safeties and lower the platform until your knees reach about 90 degrees, then press it away without locking your knees straight.',
   legext:'Adjust the seat so your knees line up with the pivot of the machine and the pad sits on your lower shins. Straighten your legs to lift the pad, squeeze your thighs at the top, then lower slowly.',
   legcurl:'Adjust the machine so your knees line up with the pivot and the pad sits just above your heels. Curl your heels down and back under the seat as far as you can, then let them return slowly.',
-  calfm:'Sit with the balls of your feet on the platform and the pad snug on your lower thighs. Release the lock, lower your heels as far as is comfortable, then rise up as high as you can and pause before lowering.'
+  calfm:'Sit with the balls of your feet on the platform and the pad snug on your lower thighs. Release the lock, lower your heels as far as is comfortable, then rise up as high as you can and pause before lowering.',
+  dbcurl:'Stand with dumbbells at your sides, palms facing forward. Keeping your elbows pinned to your sides, curl the weights up to your shoulders, squeeze, then lower slowly all the way down. Do not swing your body.',
+  icurl:'Set a bench to about 45 degrees and lie back with arms hanging straight down, palms forward. Curl the weights up without letting your elbows drift forward, then lower slowly to a full stretch.',
+  conc:'Sit on a bench, lean forward and rest the back of your upper arm against your inner thigh. Curl the dumbbell up toward your shoulder, squeeze at the top, then lower slowly. Finish one arm, then switch.',
+  ccurl:'Attach a straight bar or rope to a low cable. Stand tall with elbows at your sides and curl the handle up to your chest, then lower slowly against the pull of the cable.',
+  preach:'Adjust the seat so your armpits rest on top of the pad and your upper arms lie flat on it. Curl the handles up, squeeze, then lower slowly until your arms are almost straight.',
+  kick:'Hinge forward with a flat back, one hand on a bench, upper arm tucked against your side. Straighten your elbow to push the dumbbell back until your arm is straight, squeeze, then lower. Finish one arm, then switch.',
+  cgp:'Lie on a bench holding two dumbbells pressed together above your chest, palms facing each other. Lower them to your chest with elbows close to your sides, then press back up.',
+  ohcable:'Face away from a cable set at about head height, holding a rope behind your head with elbows pointing forward. Straighten your arms overhead and forward, then let the rope come back slowly behind your head.',
+  dbfly:'Lie on a flat bench holding dumbbells above your chest, palms facing each other, elbows slightly bent. Open your arms out wide until you feel a stretch across your chest, then bring them back together in a hugging motion.',
+  cfly:'Set both cables high and take a handle in each hand, stepping forward into a split stance. With slightly bent elbows, bring your hands down and together in front of your hips, squeeze your chest, then let them open slowly.',
+  sarow:'Put one knee and hand on a bench, back flat, a dumbbell hanging in the other hand. Pull it toward your hip, keeping your elbow close, then lower to a full stretch. Finish one side, then switch.',
+  mrow:'Sit with your chest against the pad and grab the handles with straight arms. Pull them back, squeezing your shoulder blades together, then let them return slowly without leaning back.',
+  frontr:'Stand holding light dumbbells in front of your thighs. With a slight bend in your elbows, raise them straight in front of you to shoulder height, then lower slowly. Do not lean back.',
+  clat:'Stand side-on to a low cable, holding the handle with your far hand. With a soft elbow, raise your arm out to the side up to shoulder height, then lower slowly. Finish one side, then switch.',
+  gkick:'Attach an ankle strap to a low cable. Facing the machine and holding on for balance, kick the strapped leg straight back by squeezing your glute, without arching your lower back. Return slowly and switch legs halfway.',
+  abd:'Sit with your back against the pad and the pads on the outside of your knees. Push your knees out as wide as you can, pause, then let them come back together slowly.',
+  ccrunch:'Kneel facing a high cable, holding a rope beside your head. Crunch down by curling your ribs toward your hips, keeping your hips still, then rise slowly back up.',
+  rcrunch:'Lie on your back with knees bent at 90 degrees above your hips, hands by your sides. Curl your hips off the floor, bringing your knees toward your chest, then lower slowly without swinging.',
+  splank:'Lie on your side and prop yourself on one forearm, elbow under your shoulder, feet stacked. Lift your hips so your body is in a straight line and hold. Switch sides halfway through, and drop your bottom knee to make it easier.'
 };
 const NAME2KEY = Object.fromEntries(Object.entries(EX).map(([k,v]) => [v,k]));
 const demo = k => 'https://www.youtube.com/results?search_query=' + encodeURIComponent('how to do ' + EX[k] + ' exercise form');
@@ -226,6 +256,14 @@ const W = {
   push:{t:'Push Day',f:'Push',b:[['Warm-up',2,40,10,[['thor'],['lat','light, 15 reps'],['pushup']]],['Main',5,45,30,[['ibench','10 reps'],['mshoulder','10 reps']]],['Accessory',4,40,20,[['pecdeck','12 reps'],['lat','12 reps'],['pushdn','12 reps']]],['Finisher',3,30,15,[['mchest','15 reps'],['skull','12 reps']]]]},
   pull:{t:'Pull Day',f:'Pull',b:[['Warm-up',2,40,10,[['cat'],['thor'],['face','light, 15 reps']]],['Main',5,45,30,[['pulldn','10 reps'],['row','10 reps']]],['Accessory',4,40,20,[['crow','12 reps'],['rpec','12 reps'],['curl','12 reps']]],['Finisher',3,30,15,[['shrug','15 reps'],['pull','12 reps']]]]},
   legs:{t:'Leg Day',f:'Legs',b:[['Warm-up',2,40,10,[['glute'],['hip'],['wgs']]],['Main',5,45,30,[['legpress','10 reps'],['rdl','10 reps']]],['Accessory',4,40,20,[['legext','12 reps'],['legcurl','12 reps'],['calfm','15 reps']]],['Finisher',3,30,15,[['squat','12 reps'],['dblunge','8 / side']]]]},
+  mbi:{t:'Biceps Builder',f:'Biceps',m:'Biceps, forearms',eq:'Dumbbells, cable, preacher machine',c:'#e11d48',b:[['Warm-up',2,40,10,[['thor'],['dbcurl','light, 15 reps'],['face','light, 15 reps']]],['Main',5,45,30,[['dbcurl','10 reps'],['preach','10 reps']]],['Accessory',4,40,20,[['icurl','12 reps'],['curl','12 reps'],['ccurl','12 reps']]],['Finisher',3,30,15,[['conc','10 / arm'],['curl','to fatigue']]]]},
+  mtri:{t:'Triceps Builder',f:'Triceps',m:'Triceps',eq:'Dumbbells, cable, bench',c:'#f97316',b:[['Warm-up',2,40,10,[['thor'],['pushdn','light, 15 reps'],['pushup']]],['Main',5,45,30,[['cgp','10 reps'],['skull','10 reps']]],['Accessory',4,40,20,[['pushdn','12 reps'],['tri','12 reps'],['kick','12 / arm']]],['Finisher',3,30,15,[['ohcable','15 reps'],['dip','to fatigue']]]]},
+  mchest2:{t:'Chest Day',f:'Chest',m:'Chest, front shoulders, triceps',eq:'Dumbbells, bench, machines, cable',c:'#1636d6',b:[['Warm-up',2,40,10,[['thor'],['pushup'],['pecdeck','light, 15 reps']]],['Main',5,45,30,[['dbbench','10 reps'],['ibench','10 reps']]],['Accessory',4,40,20,[['mchest','12 reps'],['dbfly','12 reps'],['cfly','12 reps']]],['Finisher',3,30,15,[['pecdeck','15 reps'],['pushup','to fatigue']]]]},
+  mback:{t:'Back Day',f:'Back',m:'Lats, upper back, biceps',eq:'Dumbbells, bench, machines, cable',c:'#0e9f6e',b:[['Warm-up',2,40,10,[['cat'],['thor'],['face','light, 15 reps']]],['Main',5,45,30,[['pulldn','10 reps'],['sarow','10 / arm']]],['Accessory',4,40,20,[['crow','12 reps'],['mrow','12 reps'],['pull','12 reps']]],['Finisher',3,30,15,[['rpec','15 reps'],['shrug','15 reps']]]]},
+  mshould:{t:'Shoulder Day',f:'Shoulders',m:'Front, side and rear delts',eq:'Dumbbells, machines, cable',c:'#8b5cf6',b:[['Warm-up',2,40,10,[['thor'],['face','light, 15 reps'],['lat','light, 15 reps']]],['Main',5,45,30,[['mshoulder','10 reps'],['arnold','10 reps']]],['Accessory',4,40,20,[['lat','12 reps'],['frontr','12 reps'],['rpec','12 reps']]],['Finisher',3,30,15,[['clat','12 / arm'],['face','15 reps']]]]},
+  mlegs:{t:'Quads & Hamstrings',f:'Legs',m:'Quads, hamstrings, calves',eq:'Dumbbells, leg machines',c:'#0ea5c6',b:[['Warm-up',2,40,10,[['glute'],['hip'],['squat','light, 10 reps']]],['Main',5,45,30,[['legpress','10 reps'],['rdl','10 reps']]],['Accessory',4,40,20,[['legext','12 reps'],['legcurl','12 reps'],['bss','8 / side']]],['Finisher',3,30,15,[['calfm','15 reps'],['dblunge','8 / side']]]]},
+  mglute:{t:'Glute Day',f:'Glutes',m:'Glutes, hamstrings',eq:'Dumbbells, bench, machines, cable',c:'#db2777',b:[['Warm-up',2,40,10,[['glute'],['hip'],['wgs']]],['Main',5,45,30,[['dbthrust','10 reps'],['rdl','10 reps']]],['Accessory',4,40,20,[['abd','15 reps'],['gkick','12 / side'],['step','10 / side']]],['Finisher',3,30,15,[['sumo','15 reps'],['glute','to fatigue']]]]},
+  mcore:{t:'Core Day',f:'Core',m:'Abs, obliques, lower back',eq:'Cable, dumbbells, mat',c:'#ca8a04',b:[['Warm-up',2,40,10,[['cat'],['dead'],['glute']]],['Main',5,45,30,[['ccrunch','12 reps'],['dbchop','8 / side']]],['Accessory',4,40,20,[['rcrunch','12 reps'],['splank','switch halfway'],['dead','slow']]],['Finisher',3,30,15,[['plank'],['farmer']]]]},
   lowA:{t:'Lower Strength A',f:'Strength',b:[['Warm-up',2,40,10,[['glute'],['wgs'],['squat','light, 10 reps']]],['Main',5,45,30,[['squat','10 reps'],['rdl','10 reps']]],['Accessory',4,40,20,[['dblunge','8 / side'],['dbthrust','12 reps'],['calf','15 reps']]],['Finisher',3,30,15,[['swing','15 reps'],['farmer']]]]},
   upA:{t:'Upper Strength A',f:'Strength',b:[['Warm-up',2,40,10,[['thor'],['pushup']]],['Main',5,45,30,[['arnold','10 reps'],['row','10 reps']]],['Accessory',4,40,20,[['dbbench','12 reps'],['curl','12 reps'],['skull','12 reps']]],['Core',3,30,15,[['dbchop','8 / side'],['farmer']]]]},
   lowB:{t:'Lower Strength B',f:'Strength',b:[['Warm-up',2,40,10,[['hip'],['glute'],['squat','light, 10 reps']]],['Main',5,45,30,[['bss','8 / side'],['swing','15 reps']]],['Accessory',4,40,20,[['rdl','10 reps'],['dblunge','8 / side']]],['Finisher',3,30,15,[['sumo','15 reps'],['dbthrust','15 reps'],['calf','15 reps']]]]},
@@ -239,6 +277,7 @@ const W = {
   walk:{t:'Base Walk + Core',f:'Walk',b:[['Walk',1,1200,30,[['walk']]],['Core',4,30,15,[['plank'],['dead'],['glute']]],['Stretch',1,45,5,[['pigeon'],['cat']]]]},
   begin:{t:'Foundations',f:'Full body',b:[['Warm-up',2,30,15,[['cat'],['glute']]],['Circuit',5,30,30,[['squat','10 reps'],['pushup','knees ok'],['row','10 reps'],['plank']]],['Core',4,30,20,[['dead'],['glute']]],['Cool-down',1,45,10,[['pigeon'],['down']]]]}
 };
+const MUSCLE = ['mbi','mtri','mchest2','mback','mshould','mlegs','mglute','mcore'];
 const P = [
   {id:'ppl',n:'Push / Pull / Legs',d:'Five gym days that rotate push, pull and legs on dumbbells and machines, without resetting each week, plus a walk day for recovery.',lvl:'Intermediate',eq:'Gym: dumbbells + machines',c:'#e11d48',rot:['push','pull','legs'],wk:['R','R','R','walk','R','R',null]},
   {id:'iron',n:'Iron Base',d:'Dumbbell-only strength, four days a week at home or the gym. Load climbs every week; reps stay honest.',lvl:'Intermediate',eq:'Dumbbells, bench',c:'#1636d6',wk:[ 'lowA','upA',null,'lowB','full',null,null]},
@@ -323,7 +362,7 @@ function streaks() {
 function view() {
   const v = (location.hash.slice(1) || 'today');
   document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-current', b.dataset.v === v));
-  $('#app').innerHTML = v === 'programs' ? vPrograms() : v === 'progress' ? vProgress() : vToday();
+  $('#app').innerHTML = v === 'programs' ? vPrograms() : v === 'workouts' ? vWorkouts() : v === 'progress' ? vProgress() : vToday();
   if (v === 'today') drawLadder();
   window.scrollTo(0,0);
 }
@@ -409,12 +448,19 @@ function vPrograms() {
       ${S.prog===p.id ? '<span class="cur">Current program</span>' : `<button class="join" data-join="${p.id}">Start this program</button>`}</div>`;
   }).join('')}</div></div></section>`;
 }
+function vWorkouts() {
+  return `<section><div class="wrap"><h1 style="margin-bottom:8px">Workouts by muscle</h1><p class="note" style="margin:0 0 24px">One-off sessions you can do any day, about ${Math.round(dur(W.mbi,0)/60)} minutes each. They count toward your streak but don't change your program. Tap an exercise to see how to do it.</p><div class="mchips">${MUSCLE.map(k => `<button data-jump="w-${k}" style="--c:${W[k].c}">${esc(W[k].f)}</button>`).join('')}</div><div class="grid">${MUSCLE.map(k => { const w = W[k], ex = [...new Set(w.b.slice(1).flatMap(b => b[4].map(e => e[0])))];
+    return `<div class="pc mw" id="w-${k}"><div class="sw" style="background:${w.c}"><b>${esc(w.f)}</b></div><h3>${esc(w.t)}</h3><p>${esc(w.m)}</p>
+      <div class="row"><span class="tag">${Math.round(dur(w,0)/60)} min</span><span class="tag">${esc(w.eq)}</span></div>
+      <ul class="exl">${ex.map(e => `<li><button class="exb" data-how="${e}"><b>${esc(EX[e])}</b><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7v4.5M8 4.5v.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></li>`).join('')}</ul>
+      <button class="join" data-start="${k}" data-wk="0" data-s="" data-single="1">Start workout</button></div>`; }).join('')}</div></div></section>`;
+}
 function vProgress() {
   const st = streaks(), mins = S.hist.reduce((a,h)=>a+h.m,0), n = S.hist.length;
   const start = addD(monday(today), -7*15), days = new Set(S.hist.map(h=>h.d));
   let cells = ''; for (let d = start; d <= addD(monday(today),6); d = addD(d,1)) cells += `<i class="${days.has(key(d))?'on':''} ${key(d)===key(today)?'t':''}" title="${key(d)}"></i>`;
   const rec = [...S.hist].sort((a,b)=>b.d.localeCompare(a.d)).slice(0,8).map(h => { const d = new Date(h.d+'T00:00');
-    return `<li><span class="d">${esc(d.toLocaleDateString(undefined,{month:'short'}))}<br>${d.getDate()}</span><div><b>${esc(W[h.w]?.t||h.w)}</b><small>${esc(P.find(p=>p.id===h.p)?.n||'')} · ${h.m} min</small></div><span class="e">Effort ${h.r}/10</span></li>`; }).join('');
+    return `<li><span class="d">${esc(d.toLocaleDateString(undefined,{month:'short'}))}<br>${d.getDate()}</span><div><b>${esc(W[h.w]?.t||h.w)}</b><small>${esc(h.p === 'single' ? 'Single workout' : (P.find(p=>p.id===h.p)?.n||''))} · ${h.m} min</small></div><span class="e">Effort ${h.r}/10</span></li>`; }).join('');
   return `<section><div class="wrap"><h1 style="margin-bottom:24px">Progress</h1>
     <div class="stats"><div class="st"><b>${n}</b><span>workouts</span></div><div class="st"><b>${Math.floor(mins/60)}h ${mins%60}m</b><span>time trained</span></div><div class="st"><b>${st.cur}</b><span>session streak</span></div><div class="st"><b>${st.best}</b><span>best streak</span></div></div>
     <div class="two"><div><h2>Last 16 weeks</h2><div class="heat">${cells}</div><p class="note">Each square is a day, Monday at the top. Streaks only break on a missed scheduled session, so rest days are safe.</p></div>
@@ -476,7 +522,7 @@ function closePlayer() { clearInterval(tick); PL = null; $('#player').hidden = t
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.dataset.v) location.hash = t.dataset.v;
-  if (t.dataset.start) startPlayer(t.dataset.start, +t.dataset.wk, t.dataset.s);
+  if (t.dataset.start) { startPlayer(t.dataset.start, +t.dataset.wk, t.dataset.s); PL.single = !!t.dataset.single; }
   if (t.dataset.join) { S.prog = t.dataset.join; S.start = key(monday(today)); S.ovr = {}; S.shift = {}; if (S.sample) { S.hist = []; S.sample = false; } save(); location.hash = 'today'; view(); }
   if (t.id === 'reset') { if (t.dataset.sure) { S.hist = []; S.sample = false; save(); view(); } else { t.dataset.sure = 1; t.textContent = 'Tap again to clear everything'; } }
   const a = t.dataset.p;
@@ -488,10 +534,11 @@ document.addEventListener('click', e => {
   if (t.dataset.howclose !== undefined) $('#how').hidden = true;
   if (t.dataset.swap !== undefined) { swapOpen = !swapOpen; view(); }
   if (t.dataset.pick) pick(t.dataset.pick);
+  if (t.dataset.jump) document.getElementById(t.dataset.jump)?.scrollIntoView({behavior:'smooth', block:'start'});
   if (t.dataset.rpe) { PL.r = +t.dataset.rpe; renderPlayer(); }
   if (a === 'log') {
     if (S.sample) { S.hist = []; S.sample = false; }
-    S.hist.push({d:key(today), w:PL.wid, p:S.prog, s:PL.s || ('x'+Date.now()), m:Math.max(1,Math.round(PL.total/60)), r:PL.r});
+    S.hist.push({d:key(today), w:PL.wid, p:PL.single ? 'single' : S.prog, s:PL.s || ('x'+Date.now()), m:Math.max(1,Math.round(PL.total/60)), r:PL.r});
     save(); closePlayer();
   }
 });
