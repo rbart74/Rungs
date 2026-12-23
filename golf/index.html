@@ -121,7 +121,7 @@ h1{font-size:clamp(42px,8vw,60px);line-height:.98;margin:0 0 10px;font-weight:70
   <p>One round over nine real holes on four continents, built to their real yardages.</p>
   <div id="go"><button class="main" id="bPlay">Play the round</button><button id="bResume" hidden>Resume</button></div>
   <div id="list"></div>
-  <p class="fine">Drag to aim. Tap Swing three times: start, power, strike. On a keyboard use the arrows, space, and G to see the green. Terrain is modelled by hand from published descriptions, so contours are approximate. Not affiliated with any course.</p>
+  <p class="fine">Drag to aim. Tap Swing three times: start, power, strike. The Pin mark allows for slope but not wind, so adjust for that yourself. On a keyboard use the arrows, space, and G to see the green. Terrain is modelled by hand from published descriptions, so contours are approximate. Not affiliated with any course.</p>
 </div></div>
 <div id="load">Mowing the greens</div>
 
@@ -180,7 +180,7 @@ const HOLES=[
  box:[-115,115,-35,235],teeY:14,green:B(0,123,6.2,17.5),gy:8.6,tilt:[.006,.014],path:[[1,92,9],[0,103,7]],
  land(x,d){let y=5.2+2.6*fbm(x/34,d/34)+1.1*fbm(x/11,d/11);y+=smooth(34,8,d)*8.5;y+=12*Math.exp(-((x+34)**2/330+(d-120)**2/900));y+=5*Math.exp(-((x-42)**2/300+(d-60)**2/700));
   y=mix(y,-9,smooth(270,360,x+.4*d+40*fbm(x/150,d/150)));const a=Math.hypot((x-1500)/420,(d-2500)/360);return a<1?Math.max(y,430*Math.sqrt(1-a*a)*(.9+.12*fbm(x/90,d/90))-20):y},
- bunkers:[B(-9.6,116,2.2,6),B(-10,133,2.2,4.2),B(1,100.5,5.5,2.4),B(10,113,2.3,4.4),B(10,127,2.3,4.6)],deepB:1.7,wind:[10,24],sky:['#5c93bd','#e2e8e4'],
+ bunkers:[B(-9.6,116,2.2,6),B(-10,133,2.2,4.2),B(1,100.5,5.5,2.4),B(10,113,2.3,4.4),B(10,127,2.3,4.6)],deepB:1.35,wind:[10,24],sky:['#5c93bd','#e2e8e4'],
  pal:{rough:[142,148,78],deep:[168,156,92],fair:[128,164,76]},trees:[['gorse',240,(x,d)=>Math.abs(x)>20]]},
 {course:'Augusta National',at:'Georgia, USA',real:'Hole 12, Golden Bell',par:3,yards:155,
  fact:'The middle of Amen Corner. Rae’s Creek runs across the front of a wide, very shallow green, azaleas climb the bank behind it, and the wind swirls between the pines.',
@@ -255,7 +255,7 @@ function model(i){
 
 /* ---------- Ball flight and roll ---------- */
 const G=10.72,KD=.0040,KL=.0036;
-const SURF={green:[.3,.056,.42],fringe:[.28,.1,.42],fairway:[.27,.14,.4],tee:[.27,.14,.4],path:[.5,.07,.2],rough:[.2,.34,.5],deep:[.14,.5,.6],sand:[.04,1.1,.8]};
+const SURF={green:[.27,.056,.68],fringe:[.26,.1,.62],fairway:[.26,.14,.54],tee:[.27,.14,.4],path:[.5,.07,.2],rough:[.2,.34,.5],deep:[.14,.5,.6],sand:[.04,1.1,.8]};
 const LIE={green:1,fringe:1,fairway:1,tee:1,path:1,rough:.9,deep:.76,sand:.8};
 const NAME={green:'Green',fringe:'Fringe',fairway:'Fairway',tee:'Tee',path:'Road',rough:'Rough',deep:'Deep rough',sand:'Bunker'};
 const CLUBS=[['Lob wedge',70,44,1.25],['Sand wedge',90,38,1.2],['Gap wedge',108,33,1.12],['Pitching wedge',125,29,1.05],['9 iron',138,26,1],['8 iron',151,23,.95],['7 iron',164,20.5,.9],['6 iron',177,18.5,.85],['5 iron',190,17,.8],['4 hybrid',206,15.5,.76],['5 wood',223,14.5,.7],['3 wood',242,13,.66],['Driver',268,11.5,.62]].map(c=>({n:c[0],carry:c[1],loft:c[2]*PI/180,spin:c[3]}));
@@ -267,7 +267,7 @@ function air(b,dt,W,dn){const k=W?Math.min(1,.3+Math.max(0,b.y-b.g)/18):0,rx=b.v
 const speed=(c,p)=>{const t=clamp(p)*10,i=Math.min(9,t|0);return i<1&&t<1?c.v[1]*Math.sqrt(t):mix(c.v[i],c.v[i+1],t-i)};
 function launch(from,aim,club,p,acc,lie){const b={x:from.x,d:from.d,y:C.at(from.x,from.d),vx:0,vy:0,vd:0,spin:0,side:0,mode:'air',t:0,rt:0,g:0,ev:null,dry:null};b.g=b.y;
  if(club.putt){const v=Math.sqrt(2*.056*G*PLEN*p*p),a=aim+acc*.035;b.vx=Math.sin(a)*v;b.vd=Math.cos(a)*v;b.mode='roll';return b}
- const a=aim+acc*.06,v=speed(club,p*LIE[lie]*(1-.07*Math.abs(acc)));b.vx=Math.sin(a)*Math.cos(club.loft)*v;b.vd=Math.cos(a)*Math.cos(club.loft)*v;b.vy=Math.sin(club.loft)*v;b.spin=club.spin*(lie=='deep'||lie=='rough'?.8:1);b.side=acc*.42;b.y+=.03;return b}
+ const a=aim+acc*.06,loft=club.loft+(lie=='sand'?.14:0),v=speed(club,p*LIE[lie]*(1-.07*Math.abs(acc)));b.vx=Math.sin(a)*Math.cos(loft)*v;b.vd=Math.cos(a)*Math.cos(loft)*v;b.vy=Math.sin(loft)*v;b.spin=club.spin*(lie=='deep'||lie=='rough'?.8:1);b.side=acc*.42;b.y+=.03;return b}
 let PLEN=20;
 function step(b,dt,W,live){ // live also checks the cup, trees, bounds
  const px=b.x,pd=b.d,py=b.y,o=C.o;b.ev=null;b.t+=dt;
@@ -278,13 +278,13 @@ function step(b,dt,W,live){ // live also checks the cup, trees, bounds
   if(b.y<=h){
    const[gx,gd]=C.grad(b.x,b.d),l=Math.hypot(gx,1,gd),nx=-gx/l,ny=1/l,nd=-gd/l;let vn=b.vx*nx+b.vy*ny+b.vd*nd;b.y=h;const s=C.surf(b.x,b.d);b.ev='hit';b.on=s;b.hits=(b.hits||0)+1;if(b.hits==1)b.land={x:b.x,d:b.d,y:h};
    if(vn<0){const[e0,,mu]=SURF[s];let tx=b.vx-vn*nx,ty=b.vy-vn*ny,td=b.vd-vn*nd;const f=-vn,e=e0*clamp(1.15-f*.013,.35,1),sp=Math.hypot(tx,td)||1e-6;
-    const k=clamp(mu*Math.min(1,f/14)*(.75+.35*b.spin),0,.95),z=(s=='green'||s=='fringe'||s=='fairway')?Math.max(0,b.spin-.85)*f*.16:0;const m=1-k-Math.min(z/sp,1.15);
-    b.vx=tx*m+nx*e*f;b.vy=ty*m+ny*e*f;b.vd=td*m+nd*e*f;b.spin*=.35;b.side*=.2;b.hard=f;if(e*f<1||s=='sand'){b.mode='roll';b.vy=0;if(s=='sand'){b.vx*=.3;b.vd*=.3}}}
+    const k=clamp(mu*Math.min(1,f/14)*(.75+.35*b.spin),0,.95),z=(s=='green'||s=='fringe'||s=='fairway')?Math.max(0,b.spin-.8)*f*.3:0;const m=1-k-Math.min(z/sp,1.15);
+    b.vx=tx*m+nx*e*f;b.vy=ty*m+ny*e*f;b.vd=td*m+nd*e*f;b.spin*=.6;b.side*=.2;b.hard=f;if(e*f<1||s=='sand'){b.mode='roll';b.vy=0;if(s=='sand'){b.vx*=.3;b.vd*=.3}}}
   }
  }else if(b.mode=='roll'){
   b.rt+=dt;const s=C.surf(b.x,b.d),mu=SURF[s][1],[gx,gd]=C.grad(b.x,b.d),q=1+gx*gx+gd*gd;b.on=s;
   b.vx-=G*gx/q*dt;b.vd-=G*gd/q*dt;const v=Math.hypot(b.vx,b.vd),f=mu*G*dt;
-  if(v<=f*1.5&&Math.hypot(gx,gd)<mu*1.15||b.rt>30){b.mode='still';b.ev='still';return}
+  if(v<=f*1.5&&Math.hypot(gx,gd)<mu*1.15||b.rt>30||stuck(b)){b.mode='still';b.ev='still';return}
   const m=Math.max(0,v-f)/(v||1);b.vx*=m;b.vd*=m;b.x+=b.vx*dt;b.d+=b.vd*dt;const h=C.at(b.x,b.d);b.g=h;
   const vy=gx*b.vx+gd*b.vd;if(v>4&&h<py+vy*dt-G*dt*dt*4){b.mode='air';b.vy=vy;b.y=py+vy*dt;b.spin=0}else b.y=h;
   if(!o.noWater&&h<-.03){b.y=0;b.mode='water';b.ev='water';return}
@@ -297,6 +297,7 @@ function step(b,dt,W,live){ // live also checks the cup, trees, bounds
   if(b.x<C.x0-60||b.x>C.x1+60||b.d>C.d1+80||b.d<C.d0-60){b.mode='ob';b.ev='ob';return}
   if(b.g>.5&&!C.out(b.x,b.d)&&(b.n=(b.n||0)+1)%6==0){const s=C.grad(b.x,b.d);if(Math.hypot(...s)<.35&&C.surf(b.x,b.d)!='green'&&!(o.island&&b.d>100))b.dry={x:b.x,d:b.d}}
  }else if(b.x<C.x0-60||b.x>C.x1+60||b.d>C.d1+200||b.d<C.d0-60)b.mode='still'}
+function stuck(b){if(b.rt<(b.ck||0))return false;const m=b.ck?Math.hypot(b.x-b.cx,b.d-b.cd):9;b.ck=b.rt+.8;b.cx=b.x;b.cd=b.d;return m<.05}
 function trees(b,dt){const L=C.tg&&C.tg.get((b.x>>4)+'_'+(b.d>>4));if(!L)return;for(const t of L){const r=Math.hypot(b.x-t.x,b.d-t.d),z=b.y-t.y;if(z<0||z>t.h)continue;
   if(z>t.h*t.lo&&r<t.r*(t.cone?1-.8*(z/t.h-t.lo)/(1-t.lo):1)){const k=Math.exp(-5.5*dt*(.5+Math.hypot(b.vx,b.vy,b.vd)/40));b.vx*=k;b.vd*=k;b.vy*=k;b.spin*=k;if(!b.leaf){b.leaf=1;b.ev='leaf'}}
   else if(r<.4&&z<=t.h*t.lo&&!b.trunk){b.trunk=1;const s=Math.hypot(b.vx,b.vd),q=r||1;b.vx=(b.x-t.x)/q*s*.35;b.vd=(b.d-t.d)/q*s*.35;b.ev='leaf'}}}
@@ -429,7 +430,7 @@ function goHole(i,from){$('load').hidden=false;$('load').textContent='Walking to
  setTimeout(()=>{raise(i);const o=C.o;shots=from?from.shots||0:0;B0=from&&from.shots?{x:from.x,d:from.d}:{x:0,d:0};const mph=Math.round(mix(o.wind[0],o.wind[1],Math.random())),a=Math.random()*PI*2;setWind(mph,a);
   R.i=i;$('load').hidden=true;$('iNo').textContent=i+1;$('iName').textContent=o.course;save();
   if(from&&from.shots){$('hud').hidden=false;ready()}else intro()},40)}
-function setWind(mph,a){wind={mph,a,x:Math.sin(a)*mph*.33,d:Math.cos(a)*mph*.33}}
+function setWind(mph,a){wind={mph,a,x:Math.sin(a)*mph*.42,d:Math.cos(a)*mph*.42}}
 function save(){store({round:snap()})}
 function intro(){const o=C.o;S='intro';camT=0;man.visible=ball.visible=shadow.visible=dots.visible=ring.visible=false;$('hud').hidden=true;$('card').hidden=false;$('score').hidden=true;$('kT').textContent=o.course;$('kP').textContent=o.fact;
  $('facts').innerHTML=[[o.yards,'yards'],[o.par,'par'],[wind.mph,'mph wind']].map(f=>`<div><b class="num">${f[0]}</b>${f[1]}</div>`).join('')+`<div style="align-self:end;font-size:16px;color:var(--ink)">${o.real}<br>${o.at}</div>`;
@@ -440,7 +441,7 @@ function ready(){ // set up the next shot
  S='aim';peek=false;$('bLook').textContent='See green';lie=C.surf(B0.x,B0.d);const D=pinD();const putt=lie=='green'||lie=='fringe';man.visible=ball.visible=shadow.visible=true;pose(0);hitT=9;
  let t=C.pin;const max=clubsFor()[clubsFor().length-1];if(!putt&&D>150&&sim(B0,Math.atan2(t.x-B0.x,t.d-B0.d),max,1,lie).far<D-8&&C.o.path.length){const P=C.o.path;let best=null;for(let k=0;k<P.length-1;k++)for(let q=0;q<=20;q++){const x=mix(P[k][0],P[k+1][0],q/20),d=mix(P[k][1],P[k+1][1],q/20),r=Math.hypot(x-B0.x,d-B0.d);if(r<max.carry*LIE[lie]*1.02&&Math.hypot(C.pin.x-x,C.pin.d-d)<D-20&&(!best||r>best.r))best={x,d,r}}if(best)t=best}
  aim=Math.atan2(t.x-B0.x,t.d-B0.d);PLEN=clamp(D*1.6+2,6,90);
- if(putt)club=PUTT;else{const L=clubsFor(),q=Math.hypot(t.x-B0.x,t.d-B0.d);club=t==C.pin?L.find(c=>sim(B0,aim,c,.97,lie).far>=q)||L[L.length-1]:L.find(c=>c.carry*LIE[lie]>=q-6)||L[L.length-1]}
+ if(putt)club=PUTT;else if(lie=='sand'&&D<45)club=CLUBS[0];else{const L=clubsFor(),q=Math.hypot(t.x-B0.x,t.d-B0.d);club=t==C.pin?L.find(c=>sim(B0,aim,c,.97,lie).far>=q)||L[L.length-1]:L.find(c=>c.carry*LIE[lie]>=q-6)||L[L.length-1]}
  M=null;$('swing').textContent=putt?'Putt':'Swing';hud();plan();meter()}
 function clubsFor(){return lie=='sand'?CLUBS.slice(0,9):lie=='deep'?CLUBS.slice(0,10):lie=='tee'?CLUBS:CLUBS.slice(0,12)}
 function plan(){const D=pinD();let s;
@@ -542,7 +543,7 @@ function start(d){
  addEventListener('keydown',e=>{if(e.key==' '){if(S=='aim'||S=='meter'){e.preventDefault();if(!e.repeat)tap()}}else if(S=='aim'){const f=(e.shiftKey?.2:1)*(club.putt?.006:.014),k=e.key;if(k=='ArrowLeft')turn(-f);else if(k=='ArrowRight')turn(f);else if(k=='ArrowUp')pick(1);else if(k=='ArrowDown')pick(-1);else if(k=='g'||k=='G')look();else return;e.preventDefault()}});
  window.claude?.hot?.snapshot(()=>({round:S=='title'||S=='done'?null:snap()}));
  setTimeout(()=>{if(d&&d.round)begin(d.round.i,false,d.round);else{raise(1);setWind(12,1);$('load').hidden=true;home()}requestAnimationFrame(frame)},30)}
-window.golf={get s(){return{S,shots,club:club.n,want,lie,aim,mode:b&&b.mode,ball:B0,pin:C&&C.pin,R,D:C&&pinD(),t:b&&b.t}},hole:(i)=>begin(i,true),wind:setWind,tick:(n)=>{for(let i=0;i<n;i++)tick(1/60,performance.now()/1000)},shoot(p,a=0,da=0){if(S!='aim')return;aim+=da;M={pow:p??Math.min(1,want),acc:a,pos:0};strike()},go(){$('acts').firstChild.click()},look};
+window.golf={get s(){return{S,shots,club:club.n,want,lie,aim,mode:b&&b.mode,ball:B0,pin:C&&C.pin,R,D:C&&pinD(),t:b&&b.t,land:b&&b.land}},hole:(i,f)=>begin(i,!f,f),holes:()=>HOLES,wind:setWind,tick:(n)=>{for(let i=0;i<n;i++)tick(1/60,performance.now()/1000)},shoot(p,a=0,da=0){if(S!='aim')return;aim+=da;M={pow:p??Math.min(1,want),acc:a,pos:0};strike()},go(){$('acts').firstChild.click()},look};
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start({});
 }
 </script>
